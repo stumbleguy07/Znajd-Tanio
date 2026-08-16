@@ -4,183 +4,647 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#ffffff">
+
 <title>ZnajdźTanio</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:Arial,Helvetica,sans-serif;background:#fff;color:#111}
-button,input{font:inherit}
-button{border:0;cursor:pointer}
-.app{max-width:720px;margin:auto;min-height:100vh;padding-bottom:85px}
+*{
+ box-sizing:border-box;
+ margin:0;
+ padding:0;
+ -webkit-tap-highlight-color:transparent;
+}
+
+body{
+ font-family:Arial,Helvetica,sans-serif;
+ background:#fff;
+ color:#111;
+}
+
+button,input{
+ font:inherit;
+}
+
+button{
+ border:0;
+ cursor:pointer;
+}
+
+.app{
+ max-width:760px;
+ margin:auto;
+ min-height:100vh;
+ padding-bottom:85px;
+}
+
+/* HEADER */
 
 .header{
-height:68px;padding:0 20px;display:flex;align-items:center;
-justify-content:space-between;border-bottom:1px solid #eee;
-position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);
-backdrop-filter:blur(15px)
+ height:68px;
+ padding:0 20px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid #eee;
+ position:sticky;
+ top:0;
+ z-index:30;
+ background:rgba(255,255,255,.96);
+ backdrop-filter:blur(16px);
 }
-.logo{font-size:24px;font-weight:900;letter-spacing:-1.2px}
-.logo span{font-weight:400}
-.header-btn{width:42px;height:42px;border-radius:50%;background:#f3f3f3;display:flex;align-items:center;justify-content:center}
-.header-btn svg{width:20px;height:20px}
 
-.screen{display:none;padding:22px 18px}
-.screen.active{display:block}
+.logo{
+ font-size:24px;
+ font-weight:900;
+ letter-spacing:-1.2px;
+}
 
-.hero{padding:12px 2px 23px}
-.hero h1{font-size:38px;line-height:1;letter-spacing:-2px;margin-bottom:10px}
-.hero p{font-size:14px;color:#777;line-height:1.5}
+.logo span{
+ font-weight:400;
+}
+
+.header-btn{
+ width:42px;
+ height:42px;
+ border-radius:50%;
+ background:#f3f3f3;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+
+.header-btn svg{
+ width:20px;
+}
+
+/* SCREENS */
+
+.screen{
+ display:none;
+ padding:22px 18px;
+}
+
+.screen.active{
+ display:block;
+}
+
+/* HERO */
+
+.hero{
+ padding:12px 2px 22px;
+}
+
+.hero h1{
+ font-size:39px;
+ line-height:1;
+ letter-spacing:-2px;
+ margin-bottom:10px;
+}
+
+.hero p{
+ color:#777;
+ font-size:14px;
+ line-height:1.5;
+}
+
+/* SEARCH */
 
 .search{
-height:55px;background:#f3f3f3;border-radius:14px;
-display:flex;align-items:center;gap:10px;padding:0 16px;margin-bottom:25px
+ height:55px;
+ background:#f3f3f3;
+ border-radius:15px;
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:0 16px;
+ margin-bottom:24px;
 }
-.search svg{width:20px;color:#777;flex-shrink:0}
-.search input{width:100%;border:0;outline:0;background:none;font-size:15px}
 
-.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
-.section-head h2{font-size:19px}
-
-.categories,.filters{
-display:flex;gap:8px;overflow-x:auto;scrollbar-width:none
+.search svg{
+ width:20px;
+ color:#777;
+ flex-shrink:0;
 }
-.categories::-webkit-scrollbar,.filters::-webkit-scrollbar{display:none}
 
-.categories{margin-bottom:22px}
+.search input{
+ width:100%;
+ border:0;
+ outline:0;
+ background:none;
+ font-size:15px;
+}
+
+/* CATEGORIES */
+
+.section-head{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin-bottom:13px;
+}
+
+.section-head h2{
+ font-size:19px;
+}
+
+.categories{
+ display:flex;
+ gap:8px;
+ overflow-x:auto;
+ scrollbar-width:none;
+ margin-bottom:20px;
+}
+
+.categories::-webkit-scrollbar{
+ display:none;
+}
+
 .category{
-flex-shrink:0;background:#f2f2f2;padding:11px 16px;
-border-radius:30px;font-size:13px;font-weight:700
+ flex-shrink:0;
+ padding:11px 16px;
+ border-radius:30px;
+ background:#f2f2f2;
+ font-size:13px;
+ font-weight:700;
 }
-.category.active{background:#111;color:#fff}
 
-.filters{margin-bottom:20px}
+.category.active{
+ background:#111;
+ color:#fff;
+}
+
+/* BRAND FILTER */
+
+.brands{
+ display:flex;
+ gap:8px;
+ overflow-x:auto;
+ scrollbar-width:none;
+ margin-bottom:18px;
+}
+
+.brands::-webkit-scrollbar{
+ display:none;
+}
+
+.brand-btn{
+ flex-shrink:0;
+ background:white;
+ border:1px solid #ddd;
+ border-radius:10px;
+ padding:9px 13px;
+ font-size:12px;
+ font-weight:700;
+}
+
+.brand-btn.active{
+ background:#111;
+ color:#fff;
+ border-color:#111;
+}
+
+/* FILTERS */
+
+.filters{
+ display:flex;
+ gap:8px;
+ overflow-x:auto;
+ scrollbar-width:none;
+ margin-bottom:20px;
+}
+
+.filters::-webkit-scrollbar{
+ display:none;
+}
+
 .filter{
-flex-shrink:0;border:1px solid #ddd;background:#fff;
-padding:9px 13px;border-radius:9px;font-size:12px
+ flex-shrink:0;
+ padding:9px 13px;
+ border-radius:9px;
+ border:1px solid #ddd;
+ background:#fff;
+ font-size:12px;
 }
-.filter.active{background:#111;color:#fff;border-color:#111}
 
-.results{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.results strong{font-size:16px}
-.results small{display:block;color:#777;margin-top:4px}
-.sort{background:#f2f2f2;padding:10px 12px;border-radius:10px;font-size:12px;font-weight:700}
+.filter.active{
+ background:#111;
+ color:#fff;
+ border-color:#111;
+}
 
-.products{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+/* RESULTS */
 
-.product{min-width:0}
+.results{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:16px;
+}
+
+.results strong{
+ font-size:16px;
+}
+
+.results small{
+ display:block;
+ margin-top:4px;
+ color:#777;
+}
+
+.sort{
+ background:#f2f2f2;
+ padding:10px 12px;
+ border-radius:10px;
+ font-size:12px;
+ font-weight:700;
+}
+
+/* PRODUCTS */
+
+.products{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:17px;
+}
+
+.product{
+ min-width:0;
+}
+
 .product-image{
-position:relative;aspect-ratio:1;background:#f4f4f4;
-border-radius:15px;overflow:hidden;margin-bottom:10px
+ position:relative;
+ aspect-ratio:1;
+ background:#f5f5f5;
+ border-radius:15px;
+ overflow:hidden;
+ margin-bottom:10px;
 }
-.product-image img{width:100%;height:100%;object-fit:cover}
-.heart{
-position:absolute;right:8px;top:8px;width:34px;height:34px;
-border-radius:50%;background:rgba(255,255,255,.96);
-display:flex;align-items:center;justify-content:center;z-index:2
-}
-.heart svg{width:17px;height:17px}
-.brand{font-size:11px;color:#777;margin-bottom:4px}
-.name{font-size:14px;font-weight:700;line-height:1.3;margin-bottom:7px}
-.price{font-size:17px;font-weight:900}
-.old{font-size:11px;color:#999;text-decoration:line-through;margin-top:3px}
-.store{font-size:11px;color:#777;margin-top:5px}
-.rating{font-size:11px;margin-top:6px}
-.badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
-.badge{font-size:9px;font-weight:900;padding:5px 7px;border-radius:5px}
-.green{background:#e6f5eb;color:#147139}
-.black{background:#111;color:#fff}
 
-.empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:#777}
-.empty h3{color:#111;margin-bottom:8px}
+.product-image img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ display:block;
+}
+
+.heart{
+ position:absolute;
+ top:8px;
+ right:8px;
+ width:35px;
+ height:35px;
+ border-radius:50%;
+ background:rgba(255,255,255,.96);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ z-index:2;
+}
+
+.heart svg{
+ width:17px;
+}
+
+.brand-name{
+ color:#777;
+ font-size:11px;
+ margin-bottom:4px;
+}
+
+.product-name{
+ font-size:14px;
+ line-height:1.3;
+ font-weight:700;
+ margin-bottom:7px;
+}
+
+.price{
+ font-size:17px;
+ font-weight:900;
+}
+
+.old-price{
+ color:#999;
+ text-decoration:line-through;
+ font-size:11px;
+ margin-top:3px;
+}
+
+.store{
+ color:#777;
+ font-size:11px;
+ margin-top:5px;
+}
+
+.rating{
+ font-size:11px;
+ margin-top:6px;
+}
+
+.badges{
+ display:flex;
+ gap:5px;
+ flex-wrap:wrap;
+ margin-top:7px;
+}
+
+.badge{
+ padding:5px 7px;
+ border-radius:5px;
+ font-size:9px;
+ font-weight:900;
+}
+
+.badge.green{
+ background:#e7f6eb;
+ color:#146d35;
+}
+
+.badge.black{
+ background:#111;
+ color:white;
+}
+
+.badge.red{
+ background:#fff0f0;
+ color:#b40000;
+}
+
+/* EMPTY */
+
+.empty{
+ grid-column:1/-1;
+ text-align:center;
+ padding:60px 20px;
+ color:#777;
+}
+
+.empty h3{
+ color:#111;
+ margin-bottom:8px;
+}
+
+/* NAV */
 
 .nav{
-position:fixed;bottom:0;left:50%;transform:translateX(-50%);
-width:100%;max-width:720px;height:72px;background:rgba(255,255,255,.97);
-border-top:1px solid #eee;display:grid;grid-template-columns:repeat(3,1fr);
-z-index:50;backdrop-filter:blur(15px)
+ position:fixed;
+ bottom:0;
+ left:50%;
+ transform:translateX(-50%);
+ width:100%;
+ max-width:760px;
+ height:72px;
+ background:rgba(255,255,255,.97);
+ border-top:1px solid #eee;
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ z-index:50;
+ backdrop-filter:blur(15px);
 }
+
 .nav-btn{
-background:none;color:#999;display:flex;flex-direction:column;
-align-items:center;justify-content:center;gap:5px;font-size:10px
+ background:none;
+ color:#999;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:5px;
+ font-size:10px;
 }
-.nav-btn svg{width:21px;height:21px}
-.nav-btn.active{color:#111;font-weight:800}
+
+.nav-btn svg{
+ width:21px;
+ height:21px;
+}
+
+.nav-btn.active{
+ color:#111;
+ font-weight:800;
+}
+
+/* DETAIL */
 
 .back{
-background:none;display:flex;align-items:center;gap:7px;
-font-weight:700;margin-bottom:18px
+ display:flex;
+ align-items:center;
+ gap:7px;
+ background:none;
+ font-weight:700;
+ margin-bottom:18px;
 }
-.back svg{width:20px}
+
+.back svg{
+ width:20px;
+}
 
 .detail-photo{
-width:100%;aspect-ratio:1;background:#f4f4f4;
-border-radius:18px;overflow:hidden;margin-bottom:20px
+ width:100%;
+ aspect-ratio:1;
+ background:#f5f5f5;
+ border-radius:18px;
+ overflow:hidden;
+ margin-bottom:20px;
 }
-.detail-photo img{width:100%;height:100%;object-fit:cover}
-.detail-brand{font-size:13px;color:#777}
-.detail-name{font-size:30px;line-height:1.08;letter-spacing:-1px;margin:7px 0 12px}
-.detail-rating{font-size:13px;margin-bottom:18px}
-.detail-price{font-size:32px;font-weight:900}
-.detail-store{font-size:13px;color:#777;margin:5px 0 20px}
+
+.detail-photo img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+
+.detail-brand{
+ color:#777;
+ font-size:13px;
+}
+
+.detail-name{
+ font-size:30px;
+ line-height:1.08;
+ letter-spacing:-1px;
+ margin:7px 0 12px;
+}
+
+.detail-rating{
+ font-size:13px;
+ margin-bottom:18px;
+}
+
+.detail-price{
+ font-size:32px;
+ font-weight:900;
+}
+
+.detail-store{
+ color:#777;
+ font-size:13px;
+ margin:5px 0 20px;
+}
 
 .buy{
-width:100%;height:56px;border-radius:13px;background:#111;color:#fff;
-font-size:14px;font-weight:900;margin-bottom:10px
+ width:100%;
+ height:56px;
+ border-radius:13px;
+ background:#111;
+ color:#fff;
+ font-weight:900;
+ font-size:14px;
+ margin-bottom:10px;
 }
+
 .fav-detail{
-width:100%;height:52px;border-radius:13px;background:#f2f2f2;font-weight:700
+ width:100%;
+ height:52px;
+ border-radius:13px;
+ background:#f2f2f2;
+ font-weight:700;
 }
 
-.details{margin-top:25px;border-top:1px solid #eee}
+.details{
+ margin-top:25px;
+ border-top:1px solid #eee;
+}
+
 .detail-row{
-display:flex;justify-content:space-between;padding:15px 0;
-border-bottom:1px solid #eee;font-size:13px
+ display:flex;
+ justify-content:space-between;
+ gap:15px;
+ padding:15px 0;
+ border-bottom:1px solid #eee;
+ font-size:13px;
 }
-.detail-row span{color:#777}
 
-.offers{margin-top:25px}
-.offers h2{font-size:19px;margin-bottom:12px}
+.detail-row span{
+ color:#777;
+}
+
+.offers{
+ margin-top:25px;
+}
+
+.offers h2{
+ font-size:19px;
+ margin-bottom:12px;
+}
+
 .offer{
-border:1px solid #eee;border-radius:14px;padding:14px;
-margin-bottom:9px;display:flex;align-items:center;justify-content:space-between
+ border:1px solid #eee;
+ border-radius:14px;
+ padding:14px;
+ margin-bottom:9px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
 }
-.offer-left strong{display:block;margin-bottom:5px}
-.offer-left small{color:#777}
-.offer-right{text-align:right}
-.offer-right strong{font-size:16px}
+
+.offer-left strong{
+ display:block;
+ margin-bottom:5px;
+}
+
+.offer-left small{
+ color:#777;
+}
+
+.offer-right{
+ text-align:right;
+}
+
+.offer-right strong{
+ font-size:16px;
+}
+
 .offer-right button{
-margin-top:6px;background:#111;color:#fff;padding:7px 10px;
-border-radius:7px;font-size:10px;font-weight:800
+ margin-top:6px;
+ padding:7px 11px;
+ border-radius:7px;
+ background:#111;
+ color:white;
+ font-size:10px;
+ font-weight:900;
 }
+
+/* MODAL */
 
 .modal{
-display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);
-z-index:100;align-items:flex-end
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:100;
+ background:rgba(0,0,0,.45);
+ align-items:flex-end;
 }
-.modal.active{display:flex}
+
+.modal.active{
+ display:flex;
+}
+
 .modal-box{
-width:100%;max-width:720px;margin:auto;background:#fff;
-border-radius:22px 22px 0 0;padding:22px 20px 30px
+ width:100%;
+ max-width:760px;
+ margin:auto;
+ background:white;
+ border-radius:22px 22px 0 0;
+ padding:22px 20px 30px;
 }
-.modal-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
-.close{width:35px;height:35px;border-radius:50%;background:#f2f2f2}
+
+.modal-title{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:15px;
+}
+
+.close{
+ width:35px;
+ height:35px;
+ border-radius:50%;
+ background:#f2f2f2;
+ font-size:20px;
+}
+
 .sort-option{
-width:100%;background:none;text-align:left;padding:16px 5px;
-border-bottom:1px solid #eee;font-size:14px
+ width:100%;
+ background:none;
+ text-align:left;
+ padding:16px 5px;
+ border-bottom:1px solid #eee;
+ font-size:14px;
 }
-.sort-option.active{font-weight:900}
 
 .toast{
-position:fixed;left:50%;bottom:87px;transform:translateX(-50%);
-background:#111;color:#fff;padding:12px 18px;border-radius:10px;
-font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:200
+ position:fixed;
+ left:50%;
+ bottom:87px;
+ transform:translateX(-50%);
+ background:#111;
+ color:white;
+ padding:12px 18px;
+ border-radius:10px;
+ font-size:12px;
+ opacity:0;
+ pointer-events:none;
+ transition:.25s;
+ z-index:200;
 }
-.toast.show{opacity:1}
+
+.toast.show{
+ opacity:1;
+}
 
 @media(min-width:700px){
-.products{grid-template-columns:repeat(3,1fr)}
-.hero h1{font-size:45px}
+
+.products{
+ grid-template-columns:repeat(3,1fr);
 }
+
+.hero h1{
+ font-size:47px;
+}
+
+}
+
 </style>
 </head>
 
@@ -189,100 +653,262 @@ font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:200
 <div class="app">
 
 <header class="header">
-<div class="logo">Znajdź<span>Tanio</span></div>
+
+<div class="logo">
+Znajdź<span>Tanio</span>
+</div>
 
 <button class="header-btn" onclick="navigate('favorites')">
+
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
 <path d="M20.8 8.8c0 5.5-8.8 10.3-8.8 10.3S3.2 14.3 3.2 8.8A4.6 4.6 0 0 1 12 6.3a4.6 4.6 0 0 1 8.8 2.5Z"/>
 </svg>
+
 </button>
+
 </header>
 
+
+<!-- HOME -->
 
 <section id="home" class="screen active">
 
 <div class="hero">
-<h1>Znajdź to,<br>czego szukasz.</h1>
-<p>Porównuj prawdziwe produkty i oferty w jednym miejscu.</p>
+
+<h1>
+Znajdź to,<br>
+czego szukasz.
+</h1>
+
+<p>
+Porównuj produkty, ceny i sklepy w jednym miejscu.
+</p>
+
 </div>
 
+
 <div class="search">
+
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 <circle cx="11" cy="11" r="7"/>
 <path d="m20 20-4-4"/>
 </svg>
-<input id="mainSearch" placeholder="Szukaj produktu lub marki..." oninput="mainSearch()">
+
+<input
+id="mainSearch"
+placeholder="Szukaj produktu, marki..."
+oninput="mainSearch()">
+
 </div>
 
-<div class="section-head"><h2>Kategorie</h2></div>
+
+<div class="section-head">
+<h2>Kategorie</h2>
+</div>
+
 
 <div class="categories">
 
-<button class="category active" onclick="chooseCategory('Wszystko',this)">Wszystko</button>
-<button class="category" onclick="chooseCategory('Buty',this)">Buty</button>
-<button class="category" onclick="chooseCategory('Ubrania',this)">Ubrania</button>
-<button class="category" onclick="chooseCategory('Gaming',this)">Gaming</button>
-<button class="category" onclick="chooseCategory('Elektronika',this)">Elektronika</button>
-<button class="category" onclick="chooseCategory('Akcesoria',this)">Akcesoria</button>
+<button class="category active"
+onclick="chooseCategory('Wszystko',this)">
+Wszystko
+</button>
+
+<button class="category"
+onclick="chooseCategory('Buty',this)">
+Buty
+</button>
+
+<button class="category"
+onclick="chooseCategory('Ubrania',this)">
+Ubrania
+</button>
+
+<button class="category"
+onclick="chooseCategory('Bluzy',this)">
+Bluzy
+</button>
+
+<button class="category"
+onclick="chooseCategory('Koszulki',this)">
+Koszulki
+</button>
+
+<button class="category"
+onclick="chooseCategory('Spodnie',this)">
+Spodnie
+</button>
+
+<button class="category"
+onclick="chooseCategory('Akcesoria',this)">
+Akcesoria
+</button>
+
+<button class="category"
+onclick="chooseCategory('Gaming',this)">
+Gaming
+</button>
+
+<button class="category"
+onclick="chooseCategory('Elektronika',this)">
+Elektronika
+</button>
 
 </div>
+
+
+<div class="section-head">
+<h2>Marki</h2>
+</div>
+
+
+<div class="brands">
+
+<button class="brand-btn active"
+onclick="chooseBrand('Wszystkie',this)">
+Wszystkie
+</button>
+
+<button class="brand-btn"
+onclick="chooseBrand('Nike',this)">
+Nike
+</button>
+
+<button class="brand-btn"
+onclick="chooseBrand('Jordan',this)">
+Jordan
+</button>
+
+<button class="brand-btn"
+onclick="chooseBrand('adidas',this)">
+adidas
+</button>
+
+<button class="brand-btn"
+onclick="chooseBrand('New Balance',this)">
+New Balance
+</button>
+
+<button class="brand-btn"
+onclick="chooseBrand('Puma',this)">
+Puma
+</button>
+
+</div>
+
 
 <div class="filters">
 
-<button class="filter active" onclick="setFilter('popular',this)">Popularne</button>
-<button class="filter" onclick="setFilter('cheap',this)">Najtańsze</button>
-<button class="filter" onclick="setFilter('expensive',this)">Najdroższe</button>
-<button class="filter" onclick="setFilter('rating',this)">Ocena</button>
-<button class="filter" onclick="setFilter('verified',this)">Zweryfikowane</button>
+<button class="filter active"
+onclick="setFilter('popular',this)">
+Popularne
+</button>
+
+<button class="filter"
+onclick="setFilter('cheap',this)">
+Najtańsze
+</button>
+
+<button class="filter"
+onclick="setFilter('expensive',this)">
+Najdroższe
+</button>
+
+<button class="filter"
+onclick="setFilter('rating',this)">
+Ocena
+</button>
+
+<button class="filter"
+onclick="setFilter('verified',this)">
+Zweryfikowane
+</button>
 
 </div>
 
+
 <div class="results">
+
 <div>
 <strong id="title">Polecane produkty</strong>
 <small id="count"></small>
 </div>
-<button class="sort" onclick="openSort()">Sortuj</button>
+
+<button class="sort" onclick="openSort()">
+Sortuj
+</button>
+
 </div>
+
 
 <div class="products" id="products"></div>
 
 </section>
 
 
+
+<!-- SEARCH -->
+
 <section id="search" class="screen">
 
 <div class="hero">
+
 <h1>Szukaj.</h1>
-<p>Wpisz produkt, markę albo kategorię.</p>
+
+<p>
+Znajdź produkt, markę albo kategorię.
+</p>
+
 </div>
 
+
 <div class="search">
+
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 <circle cx="11" cy="11" r="7"/>
 <path d="m20 20-4-4"/>
 </svg>
-<input id="searchInput" placeholder="np. Jordan, PS5, Adidas..." oninput="searchPage()">
+
+<input
+id="searchInput"
+placeholder="np. P-6000, Samba, bluza..."
+oninput="searchPage()">
+
 </div>
 
+
 <div class="results">
+
 <div>
 <strong>Wyniki</strong>
 <small id="searchCount"></small>
 </div>
-<button class="sort" onclick="openSort()">Sortuj</button>
+
+<button class="sort" onclick="openSort()">
+Sortuj
+</button>
+
 </div>
+
 
 <div class="products" id="searchProducts"></div>
 
 </section>
 
 
+
+<!-- FAVORITES -->
+
 <section id="favorites" class="screen">
 
 <div class="hero">
+
 <h1>Ulubione.</h1>
-<p>Produkty zapisane przez Ciebie.</p>
+
+<p>
+Twoje zapisane produkty.
+</p>
+
 </div>
 
 <div class="products" id="favoritesProducts"></div>
@@ -290,87 +916,165 @@ font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:200
 </section>
 
 
+
+<!-- DETAIL -->
+
 <section id="detail" class="screen">
 
 <button class="back" onclick="navigate('home')">
+
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 <path d="m15 18-6-6 6-6"/>
 </svg>
+
 Wróć
+
 </button>
 
+
 <div class="detail-photo">
+
 <img id="dImage">
+
 </div>
+
 
 <div class="detail-brand" id="dBrandTop"></div>
+
 <h1 class="detail-name" id="dName"></h1>
+
 <div class="detail-rating" id="dRatingTop"></div>
+
 <div class="detail-price" id="dPrice"></div>
+
 <div class="detail-store" id="dStoreTop"></div>
 
-<button class="buy" onclick="buyCurrent()">KUP TERAZ</button>
-<button class="fav-detail" onclick="favoriteCurrent()">DODAJ DO ULUBIONYCH</button>
+
+<button class="buy" onclick="buyCurrent()">
+KUP TERAZ
+</button>
+
+
+<button class="fav-detail" onclick="favoriteCurrent()">
+DODAJ DO ULUBIONYCH
+</button>
+
 
 <div class="details">
-<div class="detail-row"><span>Marka</span><strong id="infoBrand"></strong></div>
-<div class="detail-row"><span>Kategoria</span><strong id="infoCategory"></strong></div>
-<div class="detail-row"><span>Sklep</span><strong id="infoStore"></strong></div>
-<div class="detail-row"><span>Ocena</span><strong id="infoRating"></strong></div>
-<div class="detail-row"><span>Źródło ceny</span><strong>Znaleziona oferta</strong></div>
+
+<div class="detail-row">
+<span>Marka</span>
+<strong id="infoBrand"></strong>
 </div>
 
+<div class="detail-row">
+<span>Kategoria</span>
+<strong id="infoCategory"></strong>
+</div>
+
+<div class="detail-row">
+<span>Sklep</span>
+<strong id="infoStore"></strong>
+</div>
+
+<div class="detail-row">
+<span>Ocena</span>
+<strong id="infoRating"></strong>
+</div>
+
+</div>
+
+
 <div class="offers">
+
 <h2>Oferty</h2>
+
 <div id="offers"></div>
+
 </div>
 
 </section>
 
 
+
+<!-- NAV -->
+
 <nav class="nav">
 
-<button class="nav-btn active" onclick="navigate('home',this)">
+<button class="nav-btn active"
+onclick="navigate('home',this)">
+
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
 <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10Z"/>
 </svg>
+
 Start
+
 </button>
 
-<button class="nav-btn" onclick="navigate('search',this)">
+
+<button class="nav-btn"
+onclick="navigate('search',this)">
+
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
 <circle cx="11" cy="11" r="7"/>
 <path d="m20 20-4-4"/>
 </svg>
+
 Szukaj
+
 </button>
 
-<button class="nav-btn" onclick="navigate('favorites',this)">
+
+<button class="nav-btn"
+onclick="navigate('favorites',this)">
+
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
 <path d="M20.8 8.8c0 5.5-8.8 10.3-8.8 10.3S3.2 14.3 3.2 8.8A4.6 4.6 0 0 1 12 6.3a4.6 4.6 0 0 1 8.8 2.5Z"/>
 </svg>
+
 Ulubione
+
 </button>
 
 </nav>
 
+
+
+<!-- SORT -->
 
 <div class="modal" id="sortModal">
 
 <div class="modal-box">
 
 <div class="modal-title">
+
 <h3>Sortowanie</h3>
+
 <button class="close" onclick="closeSort()">×</button>
-</div>
-
-<button class="sort-option" onclick="sortBy('popular')">Najpopularniejsze</button>
-<button class="sort-option" onclick="sortBy('cheap')">Najtańsze</button>
-<button class="sort-option" onclick="sortBy('expensive')">Najdroższe</button>
-<button class="sort-option" onclick="sortBy('rating')">Najlepiej oceniane</button>
 
 </div>
+
+<button class="sort-option" onclick="sortBy('popular')">
+Najpopularniejsze
+</button>
+
+<button class="sort-option" onclick="sortBy('cheap')">
+Najtańsze
+</button>
+
+<button class="sort-option" onclick="sortBy('expensive')">
+Najdroższe
+</button>
+
+<button class="sort-option" onclick="sortBy('rating')">
+Najlepiej oceniane
+</button>
+
 </div>
+
+</div>
+
 
 <div class="toast" id="toast"></div>
 
@@ -379,788 +1083,1302 @@ Ulubione
 
 <script>
 
-/* =========================================================
-   ZNAJDŹTANIO
-   PRAWDZIWE ZNALEZIONE OFERTY
-========================================================= */
+/* ==========================================================
+   ZNAJDŹTANIO 2.0
+   BAZA PRODUKTÓW
+========================================================== */
+
 
 const products = [
 
-/* ===================== BUTY ===================== */
+/* =========================
+NIKE — BUTY
+========================= */
 
 {
-id:1,brand:"Nike",name:"Air Force 1 '07",category:"Buty",
-price:519.99,store:"Nike Oficjalny",rating:4.8,verified:true,popular:100,
-image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80",
+id:1,
+brand:"Nike",
+name:"Air Force 1 '07",
+category:"Buty",
+price:519.99,
+oldPrice:569.99,
+store:"Nike Oficjalny",
+rating:4.8,
+verified:true,
+popular:100,
+image:"https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=900&q=85",
 url:"https://www.nike.com/pl/",
-offers:[
-["Nike Oficjalny",519.99,"https://www.nike.com/pl/"]
-]
+direct:false
 },
 
 {
-id:2,brand:"Nike",name:"Air Force 1",category:"Buty",
-price:304.99,store:"Nike Oficjalny",rating:4.6,verified:true,popular:99,
-image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80",
+id:2,
+brand:"Nike",
+name:"P-6000",
+category:"Buty",
+price:519.99,
+oldPrice:0,
+store:"Nike Oficjalny",
+rating:4.7,
+verified:true,
+popular:99,
+image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85",
 url:"https://www.nike.com/pl/",
-offers:[
-["Nike Oficjalny",304.99,"https://www.nike.com/pl/"]
-]
+direct:false
 },
 
 {
-id:3,brand:"Nike",name:"Air Force 1 '07 DX5883-100",category:"Buty",
-price:399.99,store:"Allegro",rating:4.7,verified:false,popular:95,
-image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80",
-url:"https://allegro.pl/",
-offers:[
-["Allegro",399.99,"https://allegro.pl/"]
-]
-},
-
-{
-id:4,brand:"Nike",name:"Air Force 1 LV8",category:"Buty",
-price:429.99,store:"Nike Oficjalny",rating:4.8,verified:true,popular:93,
-image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80",
+id:3,
+brand:"Nike",
+name:"Air Max 90",
+category:"Buty",
+price:649.99,
+oldPrice:0,
+store:"Nike Oficjalny",
+rating:4.8,
+verified:true,
+popular:98,
+image:"https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=900&q=85",
 url:"https://www.nike.com/pl/",
-offers:[
-["Nike Oficjalny",429.99,"https://www.nike.com/pl/"]
-]
+direct:false
 },
 
 {
-id:5,brand:"Nike",name:"Air Force 1 '07 LV8",category:"Buty",
-price:569.99,store:"Nike Oficjalny",rating:4.8,verified:true,popular:91,
-image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80",
+id:4,
+brand:"Nike",
+name:"Air Max 95 Big Bubble",
+category:"Buty",
+price:819.99,
+oldPrice:0,
+store:"Nike Oficjalny",
+rating:4.8,
+verified:true,
+popular:96,
+image:"https://images.unsplash.com/photo-1543508282-6319a3e2621f?auto=format&fit=crop&w=900&q=85",
 url:"https://www.nike.com/pl/",
-offers:[
-["Nike Oficjalny",569.99,"https://www.nike.com/pl/"]
-]
+direct:false
 },
 
 {
-id:6,brand:"Nike",name:"Air Force 1 EasyOn",category:"Buty",
-price:549.00,store:"Zalando",rating:4.5,verified:true,popular:87,
-image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80",
+id:5,
+brand:"Nike",
+name:"Air Max Plus",
+category:"Buty",
+price:819.99,
+oldPrice:0,
+store:"Nike Oficjalny",
+rating:4.8,
+verified:true,
+popular:97,
+image:"https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=900&q=85",
+url:"https://www.nike.com/pl/",
+direct:false
+},
+
+{
+id:6,
+brand:"Nike",
+name:"Shox TL",
+category:"Buty",
+price:739.99,
+oldPrice:0,
+store:"Nike Oficjalny",
+rating:4.7,
+verified:true,
+popular:95,
+image:"https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=900&q=85",
+url:"https://www.nike.com/pl/",
+direct:false
+},
+
+{
+id:7,
+brand:"Nike",
+name:"Initiator",
+category:"Buty",
+price:369.99,
+oldPrice:0,
+store:"Nike Oficjalny",
+rating:4.7,
+verified:true,
+popular:92,
+image:"https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=900&q=85",
+url:"https://www.nike.com/pl/",
+direct:false
+},
+
+{
+id:8,
+brand:"Nike",
+name:"V5 RNR",
+category:"Buty",
+price:369.99,
+oldPrice:0,
+store:"Nike Oficjalny",
+rating:4.7,
+verified:true,
+popular:91,
+image:"https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=900&q=85",
+url:"https://www.nike.com/pl/",
+direct:false
+},
+
+{
+id:9,
+brand:"Nike",
+name:"Court Vision Low",
+category:"Buty",
+price:259.99,
+oldPrice:369.99,
+store:"Nike Oficjalny",
+rating:4.6,
+verified:true,
+popular:90,
+image:"https://images.unsplash.com/photo-1600269452121-4f2416e55c28?auto=format&fit=crop&w=900&q=85",
+url:"https://www.nike.com/pl/",
+direct:false
+},
+
+{
+id:10,
+brand:"Nike",
+name:"Court Vision Alta",
+category:"Buty",
+price:274.99,
+oldPrice:389.99,
+store:"Nike Oficjalny",
+rating:4.6,
+verified:true,
+popular:88,
+image:"https://images.unsplash.com/photo-1597045566677-8cf032ed6634?auto=format&fit=crop&w=900&q=85",
+url:"https://www.nike.com/pl/",
+direct:false
+},
+
+{
+id:11,
+brand:"Nike",
+name:"Vomero Plus",
+category:"Buty",
+price:779.99,
+oldPrice:0,
+store:"Nike Oficjalny",
+rating:4.8,
+verified:true,
+popular:94,
+image:"https://images.unsplash.com/photo-1554134710-4c7d4c1e0e6e?auto=format&fit=crop&w=900&q=85",
+url:"https://www.nike.com/pl/",
+direct:false
+},
+
+{
+id:12,
+brand:"Nike",
+name:"Vomero 18",
+category:"Buty",
+price:689.99,
+oldPrice:0,
+store:"Nike Oficjalny",
+rating:4.8,
+verified:true,
+popular:89,
+image:"https://images.unsplash.com/photo-1554134710-4c7d4c1e0e6e?auto=format&fit=crop&w=901&q=85",
+url:"https://www.nike.com/pl/",
+direct:false
+},
+
+{
+id:13,
+brand:"Nike",
+name:"Cortez",
+category:"Buty",
+price:429.99,
+oldPrice:0,
+store:"Nike Oficjalny",
+rating:4.7,
+verified:true,
+popular:86,
+image:"https://images.unsplash.com/photo-1543508282-6319a3e2621f?auto=format&fit=crop&w=901&q=85",
+url:"https://www.nike.com/pl/",
+direct:false
+},
+
+{
+id:14,
+brand:"Nike",
+name:"Dunk Low",
+category:"Buty",
+price:519.99,
+oldPrice:0,
+store:"Nike Oficjalny",
+rating:4.8,
+verified:true,
+popular:95,
+image:"https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=85",
+url:"https://www.nike.com/pl/",
+direct:false
+},
+
+{
+id:15,
+brand:"Nike",
+name:"Air Force 1 Shadow",
+category:"Buty",
+price:569.99,
+oldPrice:0,
+store:"Nike Oficjalny",
+rating:4.8,
+verified:true,
+popular:94,
+image:"https://images.unsplash.com/photo-1554134710-4c7d4c1e0e6e?auto=format&fit=crop&w=902&q=85",
+url:"https://www.nike.com/pl/",
+direct:false
+},
+
+{
+id:16,
+brand:"Nike",
+name:"Air Force 1 '07 LV8",
+category:"Buty",
+price:364.99,
+oldPrice:519.99,
+store:"Nike Oficjalny",
+rating:4.8,
+verified:true,
+popular:98,
+image:"https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=901&q=85",
+url:"https://www.nike.com/pl/",
+direct:false
+},
+
+{
+id:17,
+brand:"Nike",
+name:"Air Force 1 Flyknit 2.0",
+category:"Buty",
+price:399.99,
+oldPrice:569.99,
+store:"Nike Oficjalny",
+rating:4.7,
+verified:true,
+popular:83,
+image:"https://images.unsplash.com/photo-1605348532760-6753d2c43329?auto=format&fit=crop&w=900&q=85",
+url:"https://www.nike.com/pl/",
+direct:false
+},
+
+{
+id:18,
+brand:"Nike",
+name:"Air Max 270",
+category:"Buty",
+price:484.99,
+oldPrice:689.99,
+store:"Nike Oficjalny",
+rating:4.7,
+verified:true,
+popular:88,
+image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=901&q=85",
+url:"https://www.nike.com/pl/",
+direct:false
+},
+
+{
+id:19,
+brand:"Nike",
+name:"Run Defy",
+category:"Buty",
+price:269.99,
+oldPrice:0,
+store:"Nike Oficjalny",
+rating:4.7,
+verified:true,
+popular:80,
+image:"https://images.unsplash.com/photo-1554134710-4c7d4c1e0e6e?auto=format&fit=crop&w=903&q=85",
+url:"https://www.nike.com/pl/",
+direct:false
+},
+
+{
+id:20,
+brand:"Nike",
+name:"Revolution 8 SE",
+category:"Buty",
+price:279.99,
+oldPrice:0,
+store:"Nike Oficjalny",
+rating:4.7,
+verified:true,
+popular:79,
+image:"https://images.unsplash.com/photo-1554134710-4c7d4c1e0e6e?auto=format&fit=crop&w=904&q=85",
+url:"https://www.nike.com/pl/",
+direct:false
+},
+
+{
+id:21,
+brand:"Nike",
+name:"Quest 6",
+category:"Buty",
+price:349.99,
+oldPrice:0,
+store:"Nike Oficjalny",
+rating:4.6,
+verified:true,
+popular:76,
+image:"https://images.unsplash.com/photo-1554134710-4c7d4c1e0e6e?auto=format&fit=crop&w=905&q=85",
+url:"https://www.nike.com/pl/",
+direct:false
+},
+
+{
+id:22,
+brand:"Nike",
+name:"Mercurial Superfly 11 Club",
+category:"Buty",
+price:299.99,
+oldPrice:0,
+store:"Nike Oficjalny",
+rating:4.7,
+verified:true,
+popular:85,
+image:"https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=900&q=85",
+url:"https://www.nike.com/pl/",
+direct:false
+},
+
+{
+id:23,
+brand:"Nike",
+name:"Mercurial Vapor 17 Pro",
+category:"Buty",
+price:689.99,
+oldPrice:0,
+store:"Nike Oficjalny",
+rating:4.8,
+verified:true,
+popular:84,
+image:"https://images.unsplash.com/photo-1511886929837-354d827aae26?auto=format&fit=crop&w=900&q=85",
+url:"https://www.nike.com/pl/",
+direct:false
+},
+
+/* =========================
+NIKE — UBRANIA
+========================= */
+
+{
+id:30,
+brand:"Nike",
+name:"Sportswear T-shirt",
+category:"Koszulki",
+price:99.99,
+oldPrice:149.99,
+store:"Nike Oficjalny",
+rating:4.7,
+verified:true,
+popular:94,
+image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85",
+url:"https://www.nike.com/pl/",
+direct:false
+},
+
+{
+id:31,
+brand:"Nike",
+name:"Nike N.A.C. T-shirt",
+category:"Koszulki",
+price:119.99,
+oldPrice:169.99,
+store:"Nike Oficjalny",
+rating:4.7,
+verified:true,
+popular:88,
+image:"https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=900&q=85",
+url:"https://www.nike.com/pl/",
+direct:false
+},
+
+{
+id:32,
+brand:"Nike",
+name:"Sportswear Essentials T-shirt",
+category:"Koszulki",
+price:104.99,
+oldPrice:149.99,
+store:"Nike Oficjalny",
+rating:4.7,
+verified:true,
+popular:87,
+image:"https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=85",
+url:"https://www.nike.com/pl/",
+direct:false
+},
+
+{
+id:33,
+brand:"Nike",
+name:"Solo Fleece",
+category:"Bluzy",
+price:279.99,
+oldPrice:0,
+store:"Nike Oficjalny",
+rating:5,
+verified:true,
+popular:89,
+image:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85",
+url:"https://www.nike.com/pl/",
+direct:false
+},
+
+{
+id:34,
+brand:"Nike",
+name:"Solo Fleece Bluza z kapturem",
+category:"Bluzy",
+price:299.99,
+oldPrice:0,
+store:"Nike Oficjalny",
+rating:5,
+verified:true,
+popular:90,
+image:"https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=900&q=85",
+url:"https://www.nike.com/pl/",
+direct:false
+},
+
+{
+id:35,
+brand:"Nike",
+name:"Sportswear Phoenix Fleece",
+category:"Bluzy",
+price:209.99,
+oldPrice:299.99,
+store:"Nike Oficjalny",
+rating:4.8,
+verified:true,
+popular:91,
+image:"https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=900&q=85",
+url:"https://www.nike.com/pl/",
+direct:false
+},
+
+{
+id:36,
+brand:"Nike",
+name:"Sportswear Club Fleece",
+category:"Bluzy",
+price:279.99,
+oldPrice:0,
+store:"Nike Oficjalny",
+rating:4.7,
+verified:true,
+popular:86,
+image:"https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=900&q=85",
+url:"https://www.nike.com/pl/",
+direct:false
+},
+
+{
+id:37,
+brand:"Nike",
+name:"Club Fleece spodnie",
+category:"Spodnie",
+price:199.99,
+oldPrice:0,
+store:"Nike Oficjalny",
+rating:4.7,
+verified:true,
+popular:87,
+image:"https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=900&q=85",
+url:"https://www.nike.com/pl/",
+direct:false
+},
+
+{
+id:38,
+brand:"Nike",
+name:"Jordan Brooklyn Fleece spodenki",
+category:"Spodnie",
+price:154.99,
+oldPrice:219.99,
+store:"Nike Oficjalny",
+rating:4.7,
+verified:true,
+popular:84,
+image:"https://images.unsplash.com/photo-1565693413579-8a6b8f2d7c3c?auto=format&fit=crop&w=900&q=85",
+url:"https://www.nike.com/pl/",
+direct:false
+},
+
+{
+id:39,
+brand:"Nike",
+name:"Everyday Lightweight 6 par",
+category:"Akcesoria",
+price:99.99,
+oldPrice:0,
+store:"Nike Oficjalny",
+rating:4.7,
+verified:true,
+popular:82,
+image:"https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?auto=format&fit=crop&w=900&q=85",
+url:"https://www.nike.com/pl/",
+direct:false
+},
+
+{
+id:40,
+brand:"Nike",
+name:"Everyday Plus Cushioned 6 par",
+category:"Akcesoria",
+price:84.99,
+oldPrice:119.99,
+store:"Nike Oficjalny",
+rating:4.8,
+verified:true,
+popular:81,
+image:"https://images.unsplash.com/photo-1582966772680-860e372bb558?auto=format&fit=crop&w=900&q=85",
+url:"https://www.nike.com/pl/",
+direct:false
+},
+
+/* =========================
+JORDAN
+========================= */
+
+{
+id:50,
+brand:"Jordan",
+name:"Air Jordan 1 Low",
+category:"Buty",
+price:335.99,
+oldPrice:0,
+store:"Zalando",
+rating:4.8,
+verified:true,
+popular:100,
+image:"https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=903&q=85",
 url:"https://www.zalando.pl/",
-offers:[
-["Zalando",549.00,"https://www.zalando.pl/"]
-]
+direct:false
 },
 
 {
-id:7,brand:"Nike",name:"Air Force 1 Shadow",category:"Buty",
-price:519.99,store:"Nike Oficjalny",rating:4.7,verified:true,popular:94,
-image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80",
+id:51,
+brand:"Jordan",
+name:"Air Jordan 1 Low SE",
+category:"Buty",
+price:599.99,
+oldPrice:0,
+store:"Nike Oficjalny",
+rating:4.8,
+verified:true,
+popular:97,
+image:"https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=904&q=85",
 url:"https://www.nike.com/pl/",
-offers:[
-["Nike Oficjalny",519.99,"https://www.nike.com/pl/"]
-]
+direct:false
 },
 
 {
-id:8,brand:"Nike",name:"Air Force 1 PLT.AF.ORM",category:"Buty",
-price:569.99,store:"Nike Oficjalny",rating:4.7,verified:true,popular:84,
-image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80",
+id:52,
+brand:"Jordan",
+name:"Jordan Flight Court",
+category:"Buty",
+price:339.99,
+oldPrice:479.99,
+store:"Nike Oficjalny",
+rating:4.7,
+verified:true,
+popular:91,
+image:"https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=901&q=85",
 url:"https://www.nike.com/pl/",
-offers:[
-["Nike Oficjalny",569.99,"https://www.nike.com/pl/"]
-]
+direct:false
 },
 
 {
-id:9,brand:"Jordan",name:"Air Jordan 1 Low",category:"Buty",
-price:335.99,store:"Zalando",rating:4.8,verified:true,popular:100,
-image:"https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=900&q=80",
-url:"https://www.zalando.pl/",
-offers:[
-["Zalando",335.99,"https://www.zalando.pl/"]
-]
-},
-
-{
-id:10,brand:"Jordan",name:"Air Jordan 1 Low",category:"Buty",
-price:569.99,store:"Nike Oficjalny",rating:4.7,verified:true,popular:98,
-image:"https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=900&q=80",
+id:53,
+brand:"Jordan",
+name:"Air Jordan 4 Retro",
+category:"Buty",
+price:919.99,
+oldPrice:0,
+store:"Nike Oficjalny",
+rating:4.9,
+verified:true,
+popular:99,
+image:"https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=901&q=85",
 url:"https://www.nike.com/pl/",
-offers:[
-["Nike Oficjalny",569.99,"https://www.nike.com/pl/"]
-]
+direct:false
 },
 
 {
-id:11,brand:"Jordan",name:"Air Jordan 1 Low SE",category:"Buty",
-price:419.99,store:"Nike Oficjalny",rating:4.7,verified:true,popular:97,
-image:"https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=900&q=80",
+id:54,
+brand:"Jordan",
+name:"Jordan Brooklyn Fleece",
+category:"Bluzy",
+price:279.99,
+oldPrice:0,
+store:"Nike Oficjalny",
+rating:4.7,
+verified:true,
+popular:84,
+image:"https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=901&q=85",
 url:"https://www.nike.com/pl/",
-offers:[
-["Nike Oficjalny",419.99,"https://www.nike.com/pl/"]
-]
+direct:false
+},
+
+/* =========================
+ADIDAS
+========================= */
+
+{
+id:70,
+brand:"adidas",
+name:"Samba OG",
+category:"Buty",
+price:529,
+oldPrice:0,
+store:"adidas.pl",
+rating:4.8,
+verified:true,
+popular:100,
+image:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=85",
+url:"https://www.adidas.pl/samba-og",
+direct:false
 },
 
 {
-id:12,brand:"Jordan",name:"Air Jordan 1 Low Bred Toe",category:"Buty",
-price:369.00,store:"BasketZone",rating:4.7,verified:true,popular:92,
-image:"https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=900&q=80",
-url:"https://basketzone.pl/",
-offers:[
-["BasketZone",369.00,"https://basketzone.pl/"]
-]
+id:71,
+brand:"adidas",
+name:"Campus 00s",
+category:"Buty",
+price:529,
+oldPrice:0,
+store:"adidas.pl",
+rating:4.8,
+verified:true,
+popular:99,
+image:"https://images.unsplash.com/photo-1520256862855-398228c41684?auto=format&fit=crop&w=900&q=85",
+url:"https://www.adidas.pl/campus",
+direct:false
 },
 
 {
-id:13,brand:"Jordan",name:"Jordan 1 Low Alt",category:"Buty",
-price:134.99,store:"BS Sneakers Outlet",rating:4.5,verified:true,popular:90,
-image:"https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=900&q=80",
-url:"https://bssneakers.pl/",
-offers:[
-["BS Sneakers Outlet",134.99,"https://bssneakers.pl/"]
-]
+id:72,
+brand:"adidas",
+name:"Handball Spezial",
+category:"Buty",
+price:479,
+oldPrice:0,
+store:"adidas.pl",
+rating:4.8,
+verified:true,
+popular:98,
+image:"https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=900&q=85",
+url:"https://www.adidas.pl/handball-spezial",
+direct:false
 },
 
 {
-id:14,brand:"Jordan",name:"Jordan 1 Low Alt dziecięce",category:"Buty",
-price:329.99,store:"JD Sports",rating:4.5,verified:true,popular:85,
-image:"https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=900&q=80",
-url:"https://jdsports.pl/",
-offers:[
-["JD Sports Polska",329.99,"https://jdsports.pl/"]
-]
+id:73,
+brand:"adidas",
+name:"Gazelle",
+category:"Buty",
+price:479,
+oldPrice:0,
+store:"adidas.pl",
+rating:4.8,
+verified:true,
+popular:97,
+image:"https://images.unsplash.com/photo-1554134710-4c7d4c1e0e6e?auto=format&fit=crop&w=906&q=85",
+url:"https://www.adidas.pl/gazelle",
+direct:false
 },
 
 {
-id:15,brand:"Jordan",name:"Jordan 1 Low Premium",category:"Buty",
-price:519.99,store:"Empik",rating:4.6,verified:true,popular:82,
-image:"https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=900&q=80",
-url:"https://www.empik.com/",
-offers:[
-["Empik",519.99,"https://www.empik.com/"]
-]
+id:74,
+brand:"adidas",
+name:"Samoa",
+category:"Buty",
+price:399,
+oldPrice:0,
+store:"adidas.pl",
+rating:4.7,
+verified:true,
+popular:88,
+image:"https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=902&q=85",
+url:"https://www.adidas.pl/samoa",
+direct:false
 },
 
 {
-id:16,brand:"Jordan",name:"Air Jordan 1 Low '85 Metallic",category:"Buty",
-price:786.99,store:"MODIVO",rating:4.5,verified:true,popular:80,
-image:"https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=900&q=80",
-url:"https://modivo.pl/",
-offers:[
-["MODIVO",786.99,"https://modivo.pl/"]
-]
+id:75,
+brand:"adidas",
+name:"Superstar II",
+category:"Buty",
+price:529,
+oldPrice:0,
+store:"adidas.pl",
+rating:4.8,
+verified:true,
+popular:95,
+image:"https://images.unsplash.com/photo-1554134710-4c7d4c1e0e6e?auto=format&fit=crop&w=907&q=85",
+url:"https://www.adidas.pl/superstar",
+direct:false
 },
 
 {
-id:17,brand:"Jordan",name:"Air Jordan 1 Retro Low OG Chicago",category:"Buty",
-price:689.99,store:"Nike Oficjalny",rating:4.7,verified:true,popular:96,
-image:"https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=900&q=80",
-url:"https://www.nike.com/pl/",
-offers:[
-["Nike Oficjalny",689.99,"https://www.nike.com/pl/"]
-]
+id:76,
+brand:"adidas",
+name:"Stan Smith",
+category:"Buty",
+price:479,
+oldPrice:0,
+store:"adidas.pl",
+rating:4.8,
+verified:true,
+popular:90,
+image:"https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=901&q=85",
+url:"https://www.adidas.pl/stan_smith",
+direct:false
 },
 
 {
-id:18,brand:"Adidas",name:"Samba OG",category:"Buty",
-price:569.00,store:"adidas.pl",rating:4.8,verified:true,popular:100,
-image:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=80",
+id:77,
+brand:"adidas",
+name:"OZWEEGO",
+category:"Buty",
+price:399,
+oldPrice:0,
+store:"adidas.pl",
+rating:4.7,
+verified:true,
+popular:81,
+image:"https://images.unsplash.com/photo-1600269452121-4f2416e55c28?auto=format&fit=crop&w=901&q=85",
+url:"https://www.adidas.pl/ozweego",
+direct:false
+},
+
+{
+id:78,
+brand:"adidas",
+name:"Campus 00s Kids",
+category:"Buty",
+price:399,
+oldPrice:0,
+store:"adidas.pl",
+rating:4.7,
+verified:true,
+popular:78,
+image:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=901&q=85",
+url:"https://www.adidas.pl/campus",
+direct:false
+},
+
+/* ADIDAS UBRANIA */
+
+{
+id:80,
+brand:"adidas",
+name:"Koszulka z 3 paskami",
+category:"Koszulki",
+price:129,
+oldPrice:0,
+store:"adidas.pl",
+rating:4.7,
+verified:true,
+popular:91,
+image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=901&q=85",
 url:"https://www.adidas.pl/",
-offers:[
-["adidas.pl",569.00,"https://www.adidas.pl/"]
-]
+direct:false
 },
 
 {
-id:19,brand:"Adidas",name:"Samba OG",category:"Buty",
-price:339.99,store:"MODIVO",rating:4.8,verified:true,popular:99,
-image:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=80",
-url:"https://modivo.pl/",
-offers:[
-["MODIVO",339.99,"https://modivo.pl/"]
-]
-},
-
-{
-id:20,brand:"Adidas",name:"Samba OG Comfort Closure",category:"Buty",
-price:251.99,store:"eobuwie.pl",rating:4.8,verified:true,popular:92,
-image:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=80",
-url:"https://eobuwie.com.pl/",
-offers:[
-["eobuwie.pl",251.99,"https://eobuwie.com.pl/"]
-]
-},
-
-{
-id:21,brand:"Adidas",name:"Samba LT",category:"Buty",
-price:312.95,store:"adidas.pl",rating:4.7,verified:true,popular:90,
-image:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=80",
+id:81,
+brand:"adidas",
+name:"Trefoil Essentials T-shirt",
+category:"Koszulki",
+price:109,
+oldPrice:0,
+store:"adidas.pl",
+rating:4.8,
+verified:true,
+popular:90,
+image:"https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=901&q=85",
 url:"https://www.adidas.pl/",
-offers:[
-["adidas.pl",312.95,"https://www.adidas.pl/"]
-]
+direct:false
 },
 
 {
-id:22,brand:"Adidas",name:"Samba OG W",category:"Buty",
-price:329.99,store:"JD Sports",rating:4.7,verified:true,popular:91,
-image:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=80",
-url:"https://jdsports.pl/",
-offers:[
-["JD Sports Polska",329.99,"https://jdsports.pl/"]
-]
+id:82,
+brand:"adidas",
+name:"Firebird Bluza",
+category:"Bluzy",
+price:479,
+oldPrice:0,
+store:"adidas.pl",
+rating:4.8,
+verified:true,
+popular:96,
+image:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=901&q=85",
+url:"https://www.adidas.pl/",
+direct:false
 },
 
 {
-id:23,brand:"Adidas",name:"Samba OG Uniseks",category:"Buty",
-price:349.99,store:"SNIPES",rating:4.2,verified:true,popular:86,
-image:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=80",
+id:83,
+brand:"adidas",
+name:"Washed Boyfriend Fit Hoodie",
+category:"Bluzy",
+price:237.32,
+oldPrice:0,
+store:"adidas.pl",
+rating:4.9,
+verified:true,
+popular:86,
+image:"https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=901&q=85",
+url:"https://www.adidas.pl/",
+direct:false
+},
+
+{
+id:84,
+brand:"adidas",
+name:"Bluza z kapturem",
+category:"Bluzy",
+price:181.30,
+oldPrice:0,
+store:"adidas.pl",
+rating:4.7,
+verified:true,
+popular:84,
+image:"https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=902&q=85",
+url:"https://www.adidas.pl/",
+direct:false
+},
+
+{
+id:85,
+brand:"adidas",
+name:"Spodnie dresowe Firebird Loose",
+category:"Spodnie",
+price:299,
+oldPrice:0,
+store:"adidas.pl",
+rating:4.7,
+verified:true,
+popular:88,
+image:"https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=901&q=85",
+url:"https://www.adidas.pl/",
+direct:false
+},
+
+{
+id:86,
+brand:"adidas",
+name:"Satin Snake Print Wide Leg",
+category:"Spodnie",
+price:299,
+oldPrice:0,
+store:"adidas.pl",
+rating:4.6,
+verified:true,
+popular:78,
+image:"https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=900&q=85",
+url:"https://www.adidas.pl/",
+direct:false
+},
+
+{
+id:87,
+brand:"adidas",
+name:"Szorty Essentials Fleece",
+category:"Spodnie",
+price:129,
+oldPrice:0,
+store:"adidas.pl",
+rating:4.7,
+verified:true,
+popular:80,
+image:"https://images.unsplash.com/photo-1562886877-5c0f5f1f7f3c?auto=format&fit=crop&w=900&q=85",
+url:"https://www.adidas.pl/",
+direct:false
+},
+
+/* =========================
+NEW BALANCE
+========================= */
+
+{
+id:100,
+brand:"New Balance",
+name:"530",
+category:"Buty",
+price:449.99,
+oldPrice:0,
+store:"SNIPES",
+rating:4.7,
+verified:true,
+popular:94,
+image:"https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=901&q=85",
 url:"https://www.snipes.pl/",
-offers:[
-["SNIPES",349.99,"https://www.snipes.pl/"]
-]
+direct:false
 },
 
 {
-id:24,brand:"Adidas",name:"Samba OG Shoes",category:"Buty",
-price:384.00,store:"Zalando",rating:4.7,verified:true,popular:89,
-image:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=80",
+id:101,
+brand:"New Balance",
+name:"530 Bungee",
+category:"Buty",
+price:239,
+oldPrice:0,
+store:"Zalando",
+rating:4.7,
+verified:true,
+popular:91,
+image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=902&q=85",
 url:"https://www.zalando.pl/",
-offers:[
-["Zalando",384.00,"https://www.zalando.pl/"]
-]
+direct:false
 },
 
 {
-id:25,brand:"Adidas",name:"Samba OG",category:"Buty",
-price:449.99,store:"Allegro",rating:4.8,verified:false,popular:88,
-image:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=80",
-url:"https://allegro.pl/",
-offers:[
-["Allegro",449.99,"https://allegro.pl/"]
-]
+id:102,
+brand:"New Balance",
+name:"530 Sneakersy",
+category:"Buty",
+price:319,
+oldPrice:0,
+store:"GOT'EM",
+rating:4.7,
+verified:true,
+popular:82,
+image:"https://images.unsplash.com/photo-1600269452121-4f2416e55c28?auto=format&fit=crop&w=902&q=85",
+url:"https://gotem.pl/",
+direct:false
+},
+
+/* =========================
+PUMA
+========================= */
+
+{
+id:110,
+brand:"Puma",
+name:"Speedcat Ballet",
+category:"Buty",
+price:349,
+oldPrice:0,
+store:"PUMA",
+rating:4.5,
+verified:true,
+popular:90,
+image:"https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=902&q=85",
+url:"https://eu.puma.com/pl/",
+direct:false
 },
 
 {
-id:26,brand:"Adidas",name:"Samba XLG J",category:"Buty",
-price:284.99,store:"Allegro",rating:4.7,verified:false,popular:81,
-image:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=80",
-url:"https://allegro.pl/",
-offers:[
-["Allegro",284.99,"https://allegro.pl/"]
-]
-},
-
-/* ===================== GAMING ===================== */
-
-{
-id:40,brand:"Sony",name:"PlayStation 5 Digital Slim",category:"Gaming",
-price:2325.21,store:"Allegro",rating:4.5,verified:false,popular:100,
-image:"https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=900&q=80",
-url:"https://allegro.pl/",
-offers:[
-["Allegro",2325.21,"https://allegro.pl/"]
-]
+id:111,
+brand:"Puma",
+name:"CATCH",
+category:"Buty",
+price:269,
+oldPrice:0,
+store:"PUMA",
+rating:4.8,
+verified:true,
+popular:82,
+image:"https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=903&q=85",
+url:"https://eu.puma.com/pl/",
+direct:false
 },
 
 {
-id:41,brand:"Sony",name:"PlayStation 5 Slim",category:"Gaming",
-price:2799.00,store:"RTV Euro AGD",rating:4.5,verified:true,popular:99,
-image:"https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=900&q=80",
+id:112,
+brand:"Puma",
+name:"Smash 3.0",
+category:"Buty",
+price:154,
+oldPrice:0,
+store:"PUMA",
+rating:4.5,
+verified:true,
+popular:84,
+image:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=902&q=85",
+url:"https://eu.puma.com/pl/",
+direct:false
+},
+
+/* =========================
+GAMING
+========================= */
+
+{
+id:130,
+brand:"Sony",
+name:"PlayStation 5 Slim",
+category:"Gaming",
+price:2799,
+oldPrice:0,
+store:"RTV Euro AGD",
+rating:4.5,
+verified:true,
+popular:100,
+image:"https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=900&q=85",
 url:"https://www.euro.com.pl/",
-offers:[
-["RTV Euro AGD",2799.00,"https://www.euro.com.pl/"]
-]
+direct:false
 },
 
 {
-id:42,brand:"Sony",name:"PlayStation 5 Slim + DualSense",category:"Gaming",
-price:3049.00,store:"RTV Euro AGD",rating:4.7,verified:true,popular:94,
-image:"https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=900&q=80",
-url:"https://www.euro.com.pl/",
-offers:[
-["RTV Euro AGD",3049.00,"https://www.euro.com.pl/"]
-]
-},
-
-{
-id:43,brand:"Sony",name:"PlayStation 5 Pro 2TB",category:"Gaming",
-price:4499.00,store:"RTV Euro AGD",rating:4.5,verified:true,popular:98,
-image:"https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=900&q=80",
-url:"https://www.euro.com.pl/",
-offers:[
-["RTV Euro AGD",4499.00,"https://www.euro.com.pl/"]
-]
-},
-
-{
-id:44,brand:"Sony",name:"PlayStation 5 Pro",category:"Gaming",
-price:4627.80,store:"Kaufland.pl",rating:4.7,verified:true,popular:89,
-image:"https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=900&q=80",
-url:"https://www.kaufland.pl/",
-offers:[
-["Kaufland.pl",4627.80,"https://www.kaufland.pl/"]
-]
-},
-
-{
-id:45,brand:"Sony",name:"PlayStation 5 Ghost of Yotei Gold",category:"Gaming",
-price:4467.00,store:"Allegro",rating:4.9,verified:false,popular:82,
-image:"https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=900&q=80",
+id:131,
+brand:"Sony",
+name:"PlayStation 5 Digital Slim",
+category:"Gaming",
+price:2325.21,
+oldPrice:0,
+store:"Allegro",
+rating:4.5,
+verified:false,
+popular:97,
+image:"https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=901&q=85",
 url:"https://allegro.pl/",
-offers:[
-["Allegro",4467.00,"https://allegro.pl/"]
-]
+direct:false
 },
 
 {
-id:46,brand:"Microsoft",name:"Xbox Series S 512GB",category:"Gaming",
-price:999.00,store:"Allegro",rating:4.7,verified:false,popular:96,
-image:"https://images.unsplash.com/photo-1621259182978-fbf93132d53d?auto=format&fit=crop&w=900&q=80",
+id:132,
+brand:"Sony",
+name:"PlayStation 5 Pro",
+category:"Gaming",
+price:4499,
+oldPrice:0,
+store:"RTV Euro AGD",
+rating:4.5,
+verified:true,
+popular:98,
+image:"https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=902&q=85",
+url:"https://www.euro.com.pl/",
+direct:false
+},
+
+{
+id:133,
+brand:"Microsoft",
+name:"Xbox Series S 512GB",
+category:"Gaming",
+price:999,
+oldPrice:0,
+store:"Allegro",
+rating:4.7,
+verified:false,
+popular:96,
+image:"https://images.unsplash.com/photo-1621259182978-fbf93132d53d?auto=format&fit=crop&w=900&q=85",
 url:"https://allegro.pl/",
-offers:[
-["Allegro",999.00,"https://allegro.pl/"]
-]
+direct:false
 },
 
 {
-id:47,brand:"Microsoft",name:"Xbox Series S 512GB",category:"Gaming",
-price:1098.99,store:"Empik",rating:4.7,verified:true,popular:92,
-image:"https://images.unsplash.com/photo-1621259182978-fbf93132d53d?auto=format&fit=crop&w=900&q=80",
+id:134,
+brand:"Microsoft",
+name:"Xbox Series S 512GB",
+category:"Gaming",
+price:1098.99,
+oldPrice:0,
+store:"Empik",
+rating:4.7,
+verified:true,
+popular:92,
+image:"https://images.unsplash.com/photo-1621259182978-fbf93132d53d?auto=format&fit=crop&w=901&q=85",
 url:"https://www.empik.com/",
-offers:[
-["Empik",1098.99,"https://www.empik.com/"]
-]
+direct:false
 },
 
 {
-id:48,brand:"Microsoft",name:"Xbox Series S + Game Pass",category:"Gaming",
-price:999.00,store:"Loombard",rating:4.7,verified:false,popular:82,
-image:"https://images.unsplash.com/photo-1621259182978-fbf93132d53d?auto=format&fit=crop&w=900&q=80",
-url:"https://www.loombard.pl/",
-offers:[
-["Loombard",999.00,"https://www.loombard.pl/"]
-]
-},
-
-{
-id:49,brand:"Microsoft",name:"Xbox Series S + Fortnite + Rocket League",category:"Gaming",
-price:1199.00,store:"ERLI",rating:4.7,verified:false,popular:84,
-image:"https://images.unsplash.com/photo-1621259182978-fbf93132d53d?auto=format&fit=crop&w=900&q=80",
-url:"https://erli.pl/",
-offers:[
-["ERLI",1199.00,"https://erli.pl/"]
-]
-},
-
-{
-id:50,brand:"Nintendo",name:"Nintendo Switch 2",category:"Gaming",
-price:1665.00,store:"Allegro",rating:4.7,verified:false,popular:100,
-image:"https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?auto=format&fit=crop&w=900&q=80",
+id:135,
+brand:"Nintendo",
+name:"Nintendo Switch 2",
+category:"Gaming",
+price:1665,
+oldPrice:0,
+store:"Allegro",
+rating:4.7,
+verified:false,
+popular:100,
+image:"https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?auto=format&fit=crop&w=900&q=85",
 url:"https://allegro.pl/",
-offers:[
-["Allegro",1665.00,"https://allegro.pl/"]
-]
+direct:false
 },
 
 {
-id:51,brand:"Nintendo",name:"Nintendo Switch 2",category:"Gaming",
-price:1799.00,store:"Allegro",rating:4.4,verified:false,popular:96,
-image:"https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?auto=format&fit=crop&w=900&q=80",
-url:"https://allegro.pl/",
-offers:[
-["Allegro",1799.00,"https://allegro.pl/"]
-]
-},
-
-{
-id:52,brand:"Nintendo",name:"Nintendo Switch 2",category:"Gaming",
-price:2098.00,store:"Perfect Blue",rating:4.7,verified:false,popular:89,
-image:"https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?auto=format&fit=crop&w=900&q=80",
-url:"https://www.perfectblue.pl/",
-offers:[
-["Perfect Blue",2098.00,"https://www.perfectblue.pl/"]
-]
-},
-
-{
-id:53,brand:"Nintendo",name:"Nintendo Switch 2 Black",category:"Gaming",
-price:2199.00,store:"x-kom",rating:1.0,verified:true,popular:91,
-image:"https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?auto=format&fit=crop&w=900&q=80",
+id:136,
+brand:"Nintendo",
+name:"Nintendo Switch 2",
+category:"Gaming",
+price:2199,
+oldPrice:0,
+store:"x-kom",
+rating:4.7,
+verified:true,
+popular:94,
+image:"https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?auto=format&fit=crop&w=901&q=85",
 url:"https://www.x-kom.pl/",
-offers:[
-["x-kom",2199.00,"https://www.x-kom.pl/"]
-]
+direct:false
 },
 
 {
-id:54,brand:"Nintendo",name:"Nintendo Switch 2 + Mario Kart World",category:"Gaming",
-price:2348.00,store:"Media Expert",rating:4.5,verified:true,popular:99,
-image:"https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?auto=format&fit=crop&w=900&q=80",
+id:137,
+brand:"Nintendo",
+name:"Nintendo Switch 2 + Mario Kart World",
+category:"Gaming",
+price:2348,
+oldPrice:0,
+store:"Media Expert",
+rating:4.5,
+verified:true,
+popular:99,
+image:"https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?auto=format&fit=crop&w=902&q=85",
 url:"https://www.mediaexpert.pl/",
-offers:[
-["Media Expert",2348.00,"https://www.mediaexpert.pl/"]
-]
+direct:false
 },
 
-{
-id:55,brand:"Nintendo",name:"Nintendo Switch 2 + Pokémon Legends Z-A",category:"Gaming",
-price:2599.00,store:"Allegro",rating:4.5,verified:false,popular:88,
-image:"https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?auto=format&fit=crop&w=900&q=80",
-url:"https://allegro.pl/",
-offers:[
-["Allegro",2599.00,"https://allegro.pl/"]
-]
-},
+/* =========================
+AKCESORIA
+========================= */
 
 {
-id:56,brand:"Nintendo",name:"Nintendo Switch 2 + dodatki",category:"Gaming",
-price:1950.00,store:"Loombard",rating:4.9,verified:false,popular:79,
-image:"https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?auto=format&fit=crop&w=900&q=80",
-url:"https://www.loombard.pl/",
-offers:[
-["Loombard",1950.00,"https://www.loombard.pl/"]
-]
-},
-
-/* ===================== ELEKTRONIKA ===================== */
-
-{
-id:70,brand:"Sony",name:"PlayStation 5",category:"Elektronika",
-price:1993.95,store:"Allegro",rating:4.6,verified:false,popular:98,
-image:"https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=900&q=80",
-url:"https://allegro.pl/",
-offers:[
-["Allegro",1993.95,"https://allegro.pl/"]
-]
-},
-
-{
-id:71,brand:"Sony",name:"PlayStation 5 Digital",category:"Elektronika",
-price:2497.00,store:"Taniomania",rating:4.7,verified:false,popular:89,
-image:"https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=900&q=80",
-url:"https://www.taniomania.pl/",
-offers:[
-["Taniomania",2497.00,"https://www.taniomania.pl/"]
-]
-},
-
-{
-id:72,brand:"Sony",name:"PlayStation 5 Digital 30th Anniversary",category:"Elektronika",
-price:3229.00,store:"Loombard",rating:4.2,verified:false,popular:75,
-image:"https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=900&q=80",
-url:"https://www.loombard.pl/",
-offers:[
-["Loombard",3229.00,"https://www.loombard.pl/"]
-]
-},
-
-{
-id:73,brand:"Microsoft",name:"Xbox Series S 500GB",category:"Elektronika",
-price:949.00,store:"Allegro Lokalnie",rating:5.0,verified:false,popular:78,
-image:"https://images.unsplash.com/photo-1621259182978-fbf93132d53d?auto=format&fit=crop&w=900&q=80",
-url:"https://allegrolokalnie.pl/",
-offers:[
-["Allegro Lokalnie",949.00,"https://allegrolokalnie.pl/"]
-]
-},
-
-{
-id:74,brand:"Microsoft",name:"Xbox Series S 512GB",category:"Elektronika",
-price:1049.99,store:"Servecom",rating:4.7,verified:true,popular:86,
-image:"https://images.unsplash.com/photo-1621259182978-fbf93132d53d?auto=format&fit=crop&w=900&q=80",
-url:"https://servecom.pl/",
-offers:[
-["Servecom",1049.99,"https://servecom.pl/"]
-]
-},
-
-{
-id:75,brand:"Sony",name:"PlayStation 5 Slim + 2 DualSense",category:"Elektronika",
-price:2958.99,store:"Media Expert",rating:4.5,verified:true,popular:85,
-image:"https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=900&q=80",
+id:150,
+brand:"Sony",
+name:"DualSense",
+category:"Akcesoria",
+price:299,
+oldPrice:0,
+store:"Media Expert",
+rating:4.9,
+verified:true,
+popular:100,
+image:"https://images.unsplash.com/photo-1605901309584-818e25960a8f?auto=format&fit=crop&w=900&q=85",
 url:"https://www.mediaexpert.pl/",
-offers:[
-["Media Expert",2958.99,"https://www.mediaexpert.pl/"]
-]
+direct:false
 },
 
-/* ===================== AKCESORIA ===================== */
-
 {
-id:90,brand:"Sony",name:"DualSense",category:"Akcesoria",
-price:299.00,store:"Media Expert",rating:4.9,verified:true,popular:100,
-image:"https://images.unsplash.com/photo-1605901309584-818e25960a8f?auto=format&fit=crop&w=900&q=80",
+id:151,
+brand:"Sony",
+name:"Pulse 3D",
+category:"Akcesoria",
+price:399,
+oldPrice:0,
+store:"Media Expert",
+rating:4.7,
+verified:true,
+popular:91,
+image:"https://images.unsplash.com/photo-1599669454699-248893623440?auto=format&fit=crop&w=900&q=85",
 url:"https://www.mediaexpert.pl/",
-offers:[
-["Media Expert",299.00,"https://www.mediaexpert.pl/"]
-]
+direct:false
 },
 
 {
-id:91,brand:"Sony",name:"Pulse 3D",category:"Akcesoria",
-price:399.00,store:"Media Expert",rating:4.7,verified:true,popular:90,
-image:"https://images.unsplash.com/photo-1599669454699-248893623440?auto=format&fit=crop&w=900&q=80",
+id:152,
+brand:"Apple",
+name:"AirPods Pro",
+category:"Akcesoria",
+price:899,
+oldPrice:0,
+store:"Media Expert",
+rating:4.8,
+verified:true,
+popular:100,
+image:"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=900&q=85",
 url:"https://www.mediaexpert.pl/",
-offers:[
-["Media Expert",399.00,"https://www.mediaexpert.pl/"]
-]
+direct:false
 },
 
 {
-id:92,brand:"Apple",name:"AirPods Pro",category:"Akcesoria",
-price:899.00,store:"Media Expert",rating:4.8,verified:true,popular:100,
-image:"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=900&q=80",
-url:"https://www.mediaexpert.pl/",
-offers:[
-["Media Expert",899.00,"https://www.mediaexpert.pl/"]
-]
-},
-
-{
-id:93,brand:"Nike",name:"Heritage Plecak",category:"Akcesoria",
-price:149.99,store:"Nike",rating:4.7,verified:true,popular:80,
-image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80",
+id:153,
+brand:"Nike",
+name:"Heritage Plecak",
+category:"Akcesoria",
+price:149.99,
+oldPrice:0,
+store:"Nike Oficjalny",
+rating:4.7,
+verified:true,
+popular:80,
+image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85",
 url:"https://www.nike.com/pl/",
-offers:[
-["Nike Oficjalny",149.99,"https://www.nike.com/pl/"]
-]
+direct:false
 },
 
 {
-id:94,brand:"Nike",name:"Club Unstructured Czapka",category:"Akcesoria",
-price:119.99,store:"Nike",rating:4.6,verified:true,popular:78,
-image:"https://images.unsplash.com/photo-1521369909029-2afed882baee?auto=format&fit=crop&w=900&q=80",
+id:154,
+brand:"Nike",
+name:"Club Unstructured Czapka",
+category:"Akcesoria",
+price:119.99,
+oldPrice:0,
+store:"Nike Oficjalny",
+rating:4.6,
+verified:true,
+popular:79,
+image:"https://images.unsplash.com/photo-1521369909029-2afed882baee?auto=format&fit=crop&w=900&q=85",
 url:"https://www.nike.com/pl/",
-offers:[
-["Nike Oficjalny",119.99,"https://www.nike.com/pl/"]
-]
-},
-
-/* ===================== UBRANIA ===================== */
-
-{
-id:110,brand:"Nike",name:"Sportswear T-shirt",category:"Ubrania",
-price:84.99,store:"Nike",rating:4.7,verified:true,popular:94,
-image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80",
-url:"https://www.nike.com/pl/",
-offers:[
-["Nike Oficjalny",84.99,"https://www.nike.com/pl/"]
-]
-},
-
-{
-id:111,brand:"Nike",name:"Sportswear Club Fleece",category:"Ubrania",
-price:175.96,store:"Empik",rating:4.6,verified:true,popular:91,
-image:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=80",
-url:"https://www.empik.com/",
-offers:[
-["Empik",175.96,"https://www.empik.com/"]
-]
-},
-
-{
-id:112,brand:"Adidas",name:"Trefoil Bluza",category:"Ubrania",
-price:129.16,store:"Fútbol Emotion",rating:4.8,verified:true,popular:90,
-image:"https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=900&q=80",
-url:"https://www.futbolemotion.com/",
-offers:[
-["Fútbol Emotion",129.16,"https://www.futbolemotion.com/"]
-]
-},
-
-{
-id:113,brand:"Adidas",name:"Z.N.E Bluza",category:"Ubrania",
-price:335.30,store:"adidas.pl",rating:4.7,verified:true,popular:87,
-image:"https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=900&q=80",
-url:"https://www.adidas.pl/",
-offers:[
-["adidas.pl",335.30,"https://www.adidas.pl/"]
-]
-},
-
-{
-id:114,brand:"Adidas",name:"Entrada 26 Hoody",category:"Ubrania",
-price:219.00,store:"adidas.pl",rating:4.8,verified:true,popular:85,
-image:"https://images.unsplash.com/photo-1509942774463-acf339cf87d5?auto=format&fit=crop&w=900&q=80",
-url:"https://www.adidas.pl/",
-offers:[
-["adidas.pl",219.00,"https://www.adidas.pl/"]
-]
-},
-
-{
-id:115,brand:"Adidas",name:"Tiro 24",category:"Ubrania",
-price:122.00,store:"Allegro",rating:4.7,verified:false,popular:79,
-image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80",
-url:"https://allegro.pl/",
-offers:[
-["Allegro",122.00,"https://allegro.pl/"]
-]
-},
-
-{
-id:116,brand:"Jordan",name:"Jordan Essentials T-shirt",category:"Ubrania",
-price:99.99,store:"Nike",rating:4.7,verified:true,popular:89,
-image:"https://images.unsplash.com/photo-1583743814966-8936f37f4c38?auto=format&fit=crop&w=900&q=80",
-url:"https://www.nike.com/pl/",
-offers:[
-["Nike Oficjalny",99.99,"https://www.nike.com/pl/"]
-]
-},
-
-{
-id:117,brand:"Nike",name:"Club Fleece Spodnie",category:"Ubrania",
-price:199.99,store:"Nike",rating:4.7,verified:true,popular:88,
-image:"https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=900&q=80",
-url:"https://www.nike.com/pl/",
-offers:[
-["Nike Oficjalny",199.99,"https://www.nike.com/pl/"]
-]
-},
-
-/* ===================== DODATKOWE ===================== */
-
-{
-id:130,brand:"Adidas",name:"Classic Plecak",category:"Akcesoria",
-price:129.00,store:"adidas.pl",rating:4.7,verified:true,popular:80,
-image:"https://images.unsplash.com/photo-1581605405669-fcdf81165afa?auto=format&fit=crop&w=900&q=80",
-url:"https://www.adidas.pl/",
-offers:[
-["adidas.pl",129.00,"https://www.adidas.pl/"]
-]
-},
-
-{
-id:131,brand:"Nintendo",name:"Switch 2 + Mario Kart World + akcesoria",category:"Gaming",
-price:2409.00,store:"RTV Euro AGD",rating:5.0,verified:true,popular:90,
-image:"https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?auto=format&fit=crop&w=900&q=80",
-url:"https://www.euro.com.pl/",
-offers:[
-["RTV Euro AGD",2409.00,"https://www.euro.com.pl/"]
-]
-},
-
-{
-id:132,brand:"Nintendo",name:"Switch 2 + Mario Kart World + 2 Joy-Con",category:"Gaming",
-price:2748.00,store:"RTV Euro AGD",rating:3.4,verified:true,popular:83,
-image:"https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?auto=format&fit=crop&w=900&q=80",
-url:"https://www.euro.com.pl/",
-offers:[
-["RTV Euro AGD",2748.00,"https://www.euro.com.pl/"]
-]
-},
-
-{
-id:133,brand:"Nintendo",name:"Switch 2 + stacja Venom",category:"Gaming",
-price:2268.00,store:"Media Expert",rating:4.5,verified:true,popular:84,
-image:"https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?auto=format&fit=crop&w=900&q=80",
-url:"https://www.mediaexpert.pl/",
-offers:[
-["Media Expert",2268.00,"https://www.mediaexpert.pl/"]
-]
-},
-
-{
-id:134,brand:"Microsoft",name:"Xbox Series S + klawiatura i mysz",category:"Gaming",
-price:1989.00,store:"Media Expert",rating:5.0,verified:true,popular:77,
-image:"https://images.unsplash.com/photo-1621259182978-fbf93132d53d?auto=format&fit=crop&w=900&q=80",
-url:"https://www.mediaexpert.pl/",
-offers:[
-["Media Expert",1989.00,"https://www.mediaexpert.pl/"]
-]
-},
-
-{
-id:135,brand:"Microsoft",name:"Xbox Series S + słuchawki Logitech G335",category:"Gaming",
-price:2063.99,store:"Media Expert",rating:4.6,verified:true,popular:79,
-image:"https://images.unsplash.com/photo-1621259182978-fbf93132d53d?auto=format&fit=crop&w=900&q=80",
-url:"https://www.mediaexpert.pl/",
-offers:[
-["Media Expert",2063.99,"https://www.mediaexpert.pl/"]
-]
-},
-
-{
-id:136,brand:"Sony",name:"PlayStation 5 Horizon Forbidden West Edition",category:"Gaming",
-price:3899.00,store:"Morele",rating:0,verified:true,popular:70,
-image:"https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=900&q=80",
-url:"https://www.morele.net/",
-offers:[
-["Morele",3899.00,"https://www.morele.net/"]
-]
-},
-
-{
-id:137,brand:"Nintendo",name:"Switch 2 + Pro Controller",category:"Gaming",
-price:2127.58,store:"Rightdeal",rating:0,verified:false,popular:72,
-image:"https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?auto=format&fit=crop&w=900&q=80",
-url:"https://rightdeal.sk/",
-offers:[
-["Rightdeal",2127.58,"https://rightdeal.sk/"]
-]
-},
-
-{
-id:138,brand:"Nike",name:"Air Force 1 Le BG",category:"Buty",
-price:349.99,store:"JD Sports",rating:4.8,verified:true,popular:88,
-image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80",
-url:"https://jdsports.pl/",
-offers:[
-["JD Sports Polska",349.99,"https://jdsports.pl/"]
-]
-},
-
-{
-id:139,brand:"Jordan",name:"Air Jordan 1 Low SE Vintage Panda",category:"Buty",
-price:557.99,store:"MODIVO",rating:4.2,verified:true,popular:86,
-image:"https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=900&q=80",
-url:"https://modivo.pl/",
-offers:[
-["MODIVO",557.99,"https://modivo.pl/"]
-]
+direct:false
 }
 
 ];
 
 
-/* =========================================================
+/* ==========================================================
    MECHANIKA
-========================================================= */
+========================================================== */
 
 let currentCategory="Wszystko";
+let currentBrand="Wszystkie";
 let currentSort="popular";
 let currentProduct=null;
 
-let favorites=JSON.parse(
-localStorage.getItem("znajdztanio_favorites")||"[]"
-);
+let favorites=
+JSON.parse(localStorage.getItem("znajdztanio_favorites")||"[]");
 
-function money(v){
+
+function money(value){
+
 return new Intl.NumberFormat("pl-PL",{
 style:"currency",
 currency:"PLN"
-}).format(v);
+}).format(value);
+
 }
+
 
 function navigate(id,button){
 
 document.querySelectorAll(".screen")
 .forEach(x=>x.classList.remove("active"));
 
-document.getElementById(id).classList.add("active");
+document.getElementById(id)
+.classList.add("active");
 
 document.querySelectorAll(".nav-btn")
 .forEach(x=>x.classList.remove("active"));
 
-if(button)button.classList.add("active");
+if(button)
+button.classList.add("active");
 
-if(id==="favorites")renderFavorites();
-if(id==="search")searchPage();
+if(id==="favorites")
+renderFavorites();
+
+if(id==="search")
+searchPage();
 
 window.scrollTo(0,0);
+
 }
 
-function chooseCategory(cat,button){
 
-currentCategory=cat;
+function chooseCategory(category,button){
+
+currentCategory=category;
 
 document.querySelectorAll(".category")
 .forEach(x=>x.classList.remove("active"));
@@ -1168,58 +2386,113 @@ document.querySelectorAll(".category")
 button.classList.add("active");
 
 apply();
+
 }
 
+
+function chooseBrand(brand,button){
+
+currentBrand=brand;
+
+document.querySelectorAll(".brand-btn")
+.forEach(x=>x.classList.remove("active"));
+
+button.classList.add("active");
+
+apply();
+
+}
+
+
 function setFilter(type,button){
+
+currentSort=type;
 
 document.querySelectorAll(".filter")
 .forEach(x=>x.classList.remove("active"));
 
 button.classList.add("active");
 
-currentSort=type;
 apply();
+
 }
+
 
 function mainSearch(){
-apply(document.getElementById("mainSearch").value);
+
+apply(
+document.getElementById("mainSearch").value
+);
+
 }
 
-function apply(search=""){
+
+function getFiltered(search=""){
 
 let list=products.filter(p=>{
 
-let categoryOK=
+const categoryOK=
 currentCategory==="Wszystko"||
 p.category===currentCategory;
 
-let searchOK=
+const brandOK=
+currentBrand==="Wszystkie"||
+p.brand===currentBrand;
+
+const searchOK=
 !search||
 p.name.toLowerCase().includes(search.toLowerCase())||
 p.brand.toLowerCase().includes(search.toLowerCase())||
 p.category.toLowerCase().includes(search.toLowerCase());
 
-return categoryOK&&searchOK;
+return categoryOK&&brandOK&&searchOK;
+
 });
 
-if(currentSort==="cheap")list.sort((a,b)=>a.price-b.price);
-else if(currentSort==="expensive")list.sort((a,b)=>b.price-a.price);
-else if(currentSort==="rating")list.sort((a,b)=>b.rating-a.rating);
-else if(currentSort==="verified")list=list.filter(p=>p.verified);
-else list.sort((a,b)=>b.popular-a.popular);
+
+if(currentSort==="cheap")
+list.sort((a,b)=>a.price-b.price);
+
+else if(currentSort==="expensive")
+list.sort((a,b)=>b.price-a.price);
+
+else if(currentSort==="rating")
+list.sort((a,b)=>b.rating-a.rating);
+
+else if(currentSort==="verified")
+list=list.filter(p=>p.verified);
+
+else
+list.sort((a,b)=>b.popular-a.popular);
+
+
+return list;
+
+}
+
+
+function apply(search=""){
+
+const list=getFiltered(search);
 
 render(list);
 
 document.getElementById("title").textContent=
-currentCategory==="Wszystko"?"Polecane produkty":currentCategory;
+currentCategory==="Wszystko"
+?"Polecane produkty"
+:currentCategory;
 
 document.getElementById("count").textContent=
 list.length+" produktów";
+
 }
+
 
 function render(list){
 
-const box=document.getElementById("products");
+const box=
+document.getElementById("products");
+
 box.innerHTML="";
 
 if(!list.length){
@@ -1227,26 +2500,36 @@ if(!list.length){
 box.innerHTML=`
 <div class="empty">
 <h3>Brak produktów</h3>
-<p>Spróbuj innej nazwy albo kategorii.</p>
-</div>`;
+<p>Spróbuj innej kategorii lub wyszukiwania.</p>
+</div>
+`;
+
 return;
+
 }
 
-list.forEach(p=>box.appendChild(card(p)));
+list.forEach(p=>{
+box.appendChild(createCard(p));
+});
+
 }
 
-function card(p){
+
+function createCard(p){
 
 const el=document.createElement("div");
+
 el.className="product";
 
 const fav=favorites.includes(p.id);
 
 el.innerHTML=`
 
-<div class="product-image" onclick="openProduct(${p.id})">
+<div class="product-image"
+onclick="openProduct(${p.id})">
 
-<button class="heart"
+<button
+class="heart"
 onclick="event.stopPropagation();toggleFavorite(${p.id})">
 
 <svg viewBox="0 0 24 24"
@@ -1260,28 +2543,49 @@ stroke-width="1.8">
 
 </button>
 
-<img src="${p.image}" alt="${p.name}" loading="lazy">
+<img
+src="${p.image}"
+alt="${p.brand} ${p.name}"
+loading="lazy">
 
 </div>
 
+
 <div onclick="openProduct(${p.id})">
 
-<div class="brand">${p.brand}</div>
-<div class="name">${p.name}</div>
-<div class="price">${money(p.price)}</div>
-<div class="store">${p.store}</div>
+<div class="brand-name">
+${p.brand}
+</div>
 
-${p.rating?
-`<div class="rating">★ ${p.rating}</div>`:
-""}
+<div class="product-name">
+${p.name}
+</div>
+
+<div class="price">
+${money(p.price)}
+</div>
+
+${p.oldPrice?
+`<div class="old-price">${money(p.oldPrice)}</div>`
+:""}
+
+<div class="store">
+${p.store}
+</div>
+
+<div class="rating">
+★ ${p.rating}
+</div>
 
 <div class="badges">
 
-${p.price<350?
-`<span class="badge green">Dobra cena</span>`:""}
+${p.oldPrice?
+`<span class="badge green">Promocja</span>`
+:""}
 
 ${p.verified?
-`<span class="badge black">Zweryfikowany</span>`:""}
+`<span class="badge black">Zweryfikowany</span>`
+:""}
 
 </div>
 
@@ -1289,11 +2593,17 @@ ${p.verified?
 `;
 
 return el;
+
 }
+
 
 function searchPage(){
 
-let q=document.getElementById("searchInput").value.toLowerCase().trim();
+const q=
+document.getElementById("searchInput")
+.value
+.toLowerCase()
+.trim();
 
 let list=products.filter(p=>
 !q||
@@ -1302,12 +2612,26 @@ p.brand.toLowerCase().includes(q)||
 p.category.toLowerCase().includes(q)
 );
 
+if(currentSort==="cheap")
+list.sort((a,b)=>a.price-b.price);
+
+else if(currentSort==="expensive")
+list.sort((a,b)=>b.price-a.price);
+
+else if(currentSort==="rating")
+list.sort((a,b)=>b.rating-a.rating);
+
+else
 list.sort((a,b)=>b.popular-a.popular);
 
-document.getElementById("searchCount").textContent=
-list.length+" produktów";
 
-const box=document.getElementById("searchProducts");
+document.getElementById("searchCount")
+.textContent=list.length+" produktów";
+
+
+const box=
+document.getElementById("searchProducts");
+
 box.innerHTML="";
 
 if(!list.length){
@@ -1315,87 +2639,152 @@ if(!list.length){
 box.innerHTML=`
 <div class="empty">
 <h3>Nie znaleziono</h3>
-<p>Spróbuj innego produktu lub marki.</p>
-</div>`;
+<p>Spróbuj innej nazwy produktu.</p>
+</div>
+`;
+
 return;
+
 }
 
-list.forEach(p=>box.appendChild(card(p)));
+list.forEach(p=>{
+box.appendChild(createCard(p));
+});
+
 }
+
 
 function openProduct(id){
 
-currentProduct=products.find(p=>p.id===id);
+currentProduct=
+products.find(p=>p.id===id);
 
-if(!currentProduct)return;
+if(!currentProduct)
+return;
 
 const p=currentProduct;
 
 document.getElementById("dImage").src=p.image;
-document.getElementById("dBrandTop").textContent=p.brand;
-document.getElementById("dName").textContent=p.name;
-document.getElementById("dRatingTop").textContent=
-p.rating?"★ "+p.rating+" / 5":"Brak oceny";
 
-document.getElementById("dPrice").textContent=money(p.price);
-document.getElementById("dStoreTop").textContent=
+document.getElementById("dBrandTop")
+.textContent=p.brand;
+
+document.getElementById("dName")
+.textContent=p.name;
+
+document.getElementById("dRatingTop")
+.textContent=
+"★ "+p.rating+" / 5";
+
+document.getElementById("dPrice")
+.textContent=money(p.price);
+
+document.getElementById("dStoreTop")
+.textContent=
 "Dostępne w: "+p.store;
 
-document.getElementById("infoBrand").textContent=p.brand;
-document.getElementById("infoCategory").textContent=p.category;
-document.getElementById("infoStore").textContent=p.store;
-document.getElementById("infoRating").textContent=
-p.rating?p.rating+"/5":"Brak";
+document.getElementById("infoBrand")
+.textContent=p.brand;
 
-const offers=document.getElementById("offers");
-offers.innerHTML="";
+document.getElementById("infoCategory")
+.textContent=p.category;
 
-p.offers.forEach((o,i)=>{
+document.getElementById("infoStore")
+.textContent=p.store;
 
-offers.innerHTML+=`
+document.getElementById("infoRating")
+.textContent=p.rating+"/5";
+
+
+const offers=
+document.getElementById("offers");
+
+offers.innerHTML=`
 
 <div class="offer">
 
 <div class="offer-left">
-<strong>${o[0]}</strong>
-<small>${i===0?"Najlepsza znaleziona oferta":"Oferta"}</small>
+
+<strong>
+${p.store}
+</strong>
+
+<small>
+${p.verified?
+"Zweryfikowany sklep":
+"Marketplace"}
+</small>
+
 </div>
 
+
 <div class="offer-right">
-<strong>${money(o[1])}</strong>
+
+<strong>
+${money(p.price)}
+</strong>
+
 <br>
-<button onclick="window.open('${o[2]}','_blank')">
+
+<button onclick="buyCurrent()">
 KUP
 </button>
+
 </div>
 
 </div>
 
 `;
 
-});
 
 navigate("detail");
+
 }
+
 
 function buyCurrent(){
 
-if(currentProduct){
-window.open(currentProduct.url,"_blank");
+if(!currentProduct)
+return;
+
+/*
+ Jeżeli mamy potwierdzony bezpośredni URL,
+ otwieramy go.
+ Jeśli nie, nie udajemy, że mamy link
+ do konkretnego produktu.
+*/
+
+if(currentProduct.direct){
+
+window.open(
+currentProduct.url,
+"_blank"
+);
+
+}else{
+
+toast(
+"Link do dokładnego produktu nie został jeszcze potwierdzony."
+);
+
 }
 
 }
+
 
 function toggleFavorite(id){
 
 if(favorites.includes(id)){
 
-favorites=favorites.filter(x=>x!==id);
+favorites=
+favorites.filter(x=>x!==id);
+
 toast("Usunięto z ulubionych");
 
 }else{
 
 favorites.push(id);
+
 toast("Dodano do ulubionych");
 
 }
@@ -1406,56 +2795,92 @@ JSON.stringify(favorites)
 );
 
 apply();
+
 }
+
 
 function favoriteCurrent(){
 
-if(currentProduct)toggleFavorite(currentProduct.id);
+if(currentProduct)
+toggleFavorite(currentProduct.id);
+
 }
+
 
 function renderFavorites(){
 
-const box=document.getElementById("favoritesProducts");
+const box=
+document.getElementById("favoritesProducts");
+
 box.innerHTML="";
 
-const list=products.filter(p=>favorites.includes(p.id));
+const list=
+products.filter(p=>favorites.includes(p.id));
 
 if(!list.length){
 
 box.innerHTML=`
 <div class="empty">
 <h3>Brak ulubionych</h3>
-<p>Kliknij serce przy produkcie.</p>
-</div>`;
+<p>Dodaj produkty klikając serce.</p>
+</div>
+`;
+
 return;
+
 }
 
-list.forEach(p=>box.appendChild(card(p)));
+list.forEach(p=>{
+box.appendChild(createCard(p));
+});
+
 }
+
 
 function openSort(){
-document.getElementById("sortModal").classList.add("active");
+
+document
+.getElementById("sortModal")
+.classList.add("active");
+
 }
 
+
 function closeSort(){
-document.getElementById("sortModal").classList.remove("active");
+
+document
+.getElementById("sortModal")
+.classList.remove("active");
+
 }
+
 
 function sortBy(type){
 
 currentSort=type;
+
 closeSort();
-apply(document.getElementById("mainSearch").value);
+
+apply(
+document.getElementById("mainSearch").value
+);
+
 }
+
 
 function toast(text){
 
-const t=document.getElementById("toast");
+const t=
+document.getElementById("toast");
 
 t.textContent=text;
+
 t.classList.add("show");
 
-setTimeout(()=>t.classList.remove("show"),1800);
+setTimeout(()=>{
+t.classList.remove("show");
+},2000);
+
 }
 
 
