@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<meta name="theme-color" content="#ffffff">
+
+<title>ZnajdźTanio</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    -webkit-tap-highlight-color:transparent;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#fff;
+    color:#111;
+    min-height:100vh;
+}
+
+button,
+input{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+    border:none;
+}
+
+.app{
+    max-width:650px;
+    margin:auto;
+    min-height:100vh;
+    background:#fff;
+    padding-bottom:90px;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header{
+    height:70px;
+    padding:0 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:1px solid #eee;
+    position:sticky;
+    top:0;
+    background:rgba(255,255,255,.96);
+    backdrop-filter:blur(15px);
+    z-index:20;
+}
+
+.logo{
+    font-size:23px;
+    font-weight:900;
+    letter-spacing:-1px;
+}
+
+.logo span{
+    font-weight:400;
+}
+
+.header-button{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:#f5f5f5;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.header-button svg{
+    width:21px;
+    height:21px;
+}
+
+/* =========================
+   SCREENS
+========================= */
+
+.screen{
+    display:none;
+    padding:22px 18px;
+    animation:fade .25s ease;
+}
+
+.screen.active{
+    display:block;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(8px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* =========================
+   HOME
+========================= */
+
+.hero{
+    padding:15px 2px 25px;
+}
+
+.hero h1{
+    font-size:35px;
+    line-height:1.05;
+    letter-spacing:-1.7px;
+    margin-bottom:10px;
+}
+
+.hero p{
+    color:#777;
+    line-height:1.5;
+    font-size:14px;
+}
+
+/* =========================
+   SEARCH
+========================= */
+
+.search-box{
+    height:56px;
+    background:#f5f5f5;
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    padding:0 16px;
+    gap:11px;
+    margin-bottom:24px;
+}
+
+.search-box svg{
+    width:20px;
+    height:20px;
+    color:#777;
+    flex-shrink:0;
+}
+
+.search-box input{
+    border:none;
+    outline:none;
+    background:transparent;
+    width:100%;
+    font-size:15px;
+    color:#111;
+}
+
+.search-box input::placeholder{
+    color:#888;
+}
+
+/* =========================
+   SECTION HEADER
+========================= */
+
+.section-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:13px;
+}
+
+.section-header h2{
+    font-size:19px;
+    letter-spacing:-.4px;
+}
+
+.section-header button{
+    background:none;
+    color:#555;
+    font-size:13px;
+}
+
+/* =========================
+   CATEGORIES
+========================= */
+
+.categories{
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    padding-bottom:8px;
+    margin-bottom:27px;
+    scrollbar-width:none;
+}
+
+.categories::-webkit-scrollbar{
+    display:none;
+}
+
+.category{
+    flex-shrink:0;
+    background:#f5f5f5;
+    color:#333;
+    border-radius:30px;
+    padding:11px 17px;
+    font-size:13px;
+    font-weight:700;
+}
+
+.category.active{
+    background:#111;
+    color:#fff;
+}
+
+/* =========================
+   RESULTS
+========================= */
+
+.results-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:17px;
+}
+
+.results-count{
+    color:#777;
+    font-size:13px;
+}
+
+.sort-button{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    background:#f5f5f5;
+    padding:10px 13px;
+    border-radius:10px;
+    font-size:12px;
+    font-weight:700;
+}
+
+.sort-button svg{
+    width:15px;
+}
+
+/* =========================
+   PRODUCTS
+========================= */
+
+.products{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.product{
+    position:relative;
+    min-width:0;
+}
+
+.product-image{
+    width:100%;
+    aspect-ratio:1/1;
+    background:#f5f5f5;
+    border-radius:15px;
+    overflow:hidden;
+    margin-bottom:11px;
+    position:relative;
+}
+
+.product-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+.favorite{
+    position:absolute;
+    right:9px;
+    top:9px;
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    background:rgba(255,255,255,.92);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:2;
+}
+
+.favorite svg{
+    width:17px;
+    height:17px;
+}
+
+.favorite.active svg{
+    fill:#111;
+}
+
+.product-brand{
+    font-size:11px;
+    color:#777;
+    margin-bottom:4px;
+}
+
+.product-name{
+    font-size:14px;
+    line-height:1.3;
+    font-weight:700;
+    margin-bottom:7px;
+}
+
+.product-price{
+    font-size:16px;
+    font-weight:900;
+    margin-bottom:4px;
+}
+
+.product-store{
+    font-size:11px;
+    color:#777;
+    margin-bottom:7px;
+}
+
+.rating{
+    display:flex;
+    align-items:center;
+    gap:5px;
+    font-size:11px;
+    color:#555;
+}
+
+.rating-star{
+    color:#111;
+    font-weight:900;
+}
+
+.best-price{
+    display:inline-block;
+    margin-top:8px;
+    background:#e9f7ed;
+    color:#16733a;
+    padding:5px 8px;
+    border-radius:6px;
+    font-size:9px;
+    font-weight:900;
+    text-transform:uppercase;
+}
+
+/* =========================
+   EMPTY
+========================= */
+
+.empty{
+    text-align:center;
+    padding:60px 20px;
+    color:#777;
+}
+
+.empty svg{
+    width:45px;
+    height:45px;
+    margin-bottom:15px;
+}
+
+.empty h3{
+    color:#111;
+    margin-bottom:7px;
+}
+
+/* =========================
+   PRODUCT DETAIL
+========================= */
+
+.back-button{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:none;
+    margin-bottom:18px;
+    font-size:14px;
+    font-weight:700;
+}
+
+.back-button svg{
+    width:20px;
+}
+
+.detail-image{
+    width:100%;
+    aspect-ratio:1/1;
+    background:#f5f5f5;
+    border-radius:18px;
+    overflow:hidden;
+    margin-bottom:20px;
+}
+
+.detail-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.detail-brand{
+    color:#777;
+    font-size:13px;
+    margin-bottom:5px;
+}
+
+.detail-title{
+    font-size:28px;
+    line-height:1.1;
+    letter-spacing:-1px;
+    margin-bottom:12px;
+}
+
+.detail-rating{
+    display:flex;
+    gap:7px;
+    align-items:center;
+    font-size:13px;
+    margin-bottom:20px;
+}
+
+.detail-price{
+    font-size:30px;
+    font-weight:900;
+    margin-bottom:5px;
+}
+
+.detail-store{
+    color:#777;
+    font-size:13px;
+    margin-bottom:20px;
+}
+
+.buy-button{
+    width:100%;
+    height:57px;
+    background:#111;
+    color:#fff;
+    border-radius:13px;
+    font-weight:900;
+    font-size:14px;
+    margin-bottom:10px;
+}
+
+.favorite-detail{
+    width:100%;
+    height:52px;
+    background:#f5f5f5;
+    border-radius:13px;
+    font-weight:700;
+}
+
+.info-card{
+    margin-top:25px;
+    border-top:1px solid #eee;
+    padding-top:20px;
+}
+
+.info-row{
+    display:flex;
+    justify-content:space-between;
+    padding:13px 0;
+    border-bottom:1px solid #eee;
+    font-size:13px;
+}
+
+.info-row span:first-child{
+    color:#777;
+}
+
+/* =========================
+   FAVORITES
+========================= */
+
+.page-title{
+    font-size:30px;
+    letter-spacing:-1px;
+    margin-bottom:8px;
+}
+
+.page-description{
+    color:#777;
+    font-size:14px;
+    margin-bottom:25px;
+}
+
+/* =========================
+   BOTTOM NAV
+========================= */
+
+.bottom-nav{
+    position:fixed;
+    bottom:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:100%;
+    max-width:650px;
+    height:72px;
+    background:rgba(255,255,255,.96);
+    backdrop-filter:blur(15px);
+    border-top:1px solid #eee;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    z-index:30;
+}
+
+.nav-button{
+    background:none;
+    color:#999;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    font-size:10px;
+}
+
+.nav-button svg{
+    width:21px;
+    height:21px;
+}
+
+.nav-button.active{
+    color:#111;
+    font-weight:800;
+}
+
+/* =========================
+   SORT MODAL
+========================= */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.45);
+    z-index:100;
+    display:none;
+    align-items:flex-end;
+}
+
+.modal.active{
+    display:flex;
+}
+
+.sort-panel{
+    width:100%;
+    max-width:650px;
+    margin:auto;
+    background:#fff;
+    border-radius:22px 22px 0 0;
+    padding:23px 20px 30px;
+    animation:slideUp .25s ease;
+}
+
+@keyframes slideUp{
+    from{
+        transform:translateY(100%);
+    }
+
+    to{
+        transform:translateY(0);
+    }
+}
+
+.modal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:17px;
+}
+
+.modal-header h3{
+    font-size:19px;
+}
+
+.close-modal{
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    background:#f3f3f3;
+}
+
+.sort-option{
+    width:100%;
+    text-align:left;
+    padding:16px 5px;
+    background:none;
+    border-bottom:1px solid #eee;
+    font-size:14px;
+}
+
+.sort-option.active{
+    font-weight:900;
+}
+
+/* =========================
+   TOAST
+========================= */
+
+.toast{
+    position:fixed;
+    bottom:85px;
+    left:50%;
+    transform:translateX(-50%) translateY(20px);
+    background:#111;
+    color:#fff;
+    padding:13px 18px;
+    border-radius:12px;
+    font-size:13px;
+    opacity:0;
+    pointer-events:none;
+    transition:.25s;
+    z-index:200;
+    white-space:nowrap;
+}
+
+.toast.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+}
+
+/* =========================
+   DESKTOP
+========================= */
+
+@media(min-width:700px){
+
+    .products{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .hero h1{
+        font-size:42px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="app">
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <div class="logo">
+        Znajdź<span>Tanio</span>
+    </div>
+
+    <button class="header-button" onclick="showScreen('favorites')">
+
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M20.8 8.8c0 5.5-8.8 10.3-8.8 10.3S3.2 14.3 3.2 8.8A4.6 4.6 0 0 1 12 6.3a4.6 4.6 0 0 1 8.8 2.5Z"/>
+        </svg>
+
+    </button>
+
+</header>
+
+
+<!-- HOME -->
+
+<section id="home" class="screen active">
+
+    <div class="hero">
+
+        <h1>
+            Znajdź to,<br>
+            czego szukasz.
+        </h1>
+
+        <p>
+            Porównuj produkty, ceny i sklepy
+            w jednym miejscu.
+        </p>
+
+    </div>
+
+
+    <div class="search-box">
+
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m20 20-4-4"/>
+        </svg>
+
+        <input
+            id="searchInput"
+            type="text"
+            placeholder="Szukaj produktów..."
+            oninput="searchProducts()"
+        >
+
+    </div>
+
+
+    <div class="section-header">
+
+        <h2>
+            Kategorie
+        </h2>
+
+    </div>
+
+
+    <div class="categories" id="categories">
+
+        <button class="category active" data-category="Wszystko">
+            Wszystko
+        </button>
+
+        <button class="category" data-category="Buty">
+            Buty
+        </button>
+
+        <button class="category" data-category="Ubrania">
+            Ubrania
+        </button>
+
+        <button class="category" data-category="Elektronika">
+            Elektronika
+        </button>
+
+        <button class="category" data-category="Gry">
+            Gry
+        </button>
+
+        <button class="category" data-category="Akcesoria">
+            Akcesoria
+        </button>
+
+    </div>
+
+
+    <div class="results-header">
+
+        <div>
+
+            <strong id="resultsTitle">
+                Polecane produkty
+            </strong>
+
+            <div class="results-count" id="resultsCount">
+                0 produktów
+            </div>
+
+        </div>
+
+        <button class="sort-button" onclick="openSort()">
+
+            Sortuj
+
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m6 9 6 6 6-6"/>
+            </svg>
+
+        </button>
+
+    </div>
+
+
+    <div class="products" id="products"></div>
+
+</section>
+
+
+<!-- SEARCH -->
+
+<section id="search" class="screen">
+
+    <div class="hero">
+
+        <h1>
+            Szukaj
+        </h1>
+
+        <p>
+            Wpisz nazwę produktu lub markę.
+        </p>
+
+    </div>
+
+
+    <div class="search-box">
+
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m20 20-4-4"/>
+        </svg>
+
+        <input
+            id="searchInput2"
+            type="text"
+            placeholder="np. Jordan, Nike, iPhone..."
+            oninput="searchFromPage()"
+        >
+
+    </div>
+
+
+    <div class="results-header">
+
+        <div>
+
+            <strong id="searchTitle">
+                Wszystkie produkty
+            </strong>
+
+            <div class="results-count" id="searchCount">
+                0 produktów
+            </div>
+
+        </div>
+
+        <button class="sort-button" onclick="openSort()">
+            Sortuj
+        </button>
+
+    </div>
+
+
+    <div class="products" id="searchProducts"></div>
+
+</section>
+
+
+<!-- FAVORITES -->
+
+<section id="favorites" class="screen">
+
+    <h1 class="page-title">
+        Ulubione
+    </h1>
+
+    <p class="page-description">
+        Produkty zapisane przez Ciebie.
+    </p>
+
+    <div class="products" id="favoriteProducts"></div>
+
+</section>
+
+
+<!-- PRODUCT DETAIL -->
+
+<section id="detail" class="screen">
+
+    <button class="back-button" onclick="goBack()">
+
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m15 18-6-6 6-6"/>
+        </svg>
+
+        Wróć
+
+    </button>
+
+
+    <div class="detail-image">
+
+        <img id="detailImage" src="" alt="Produkt">
+
+    </div>
+
+
+    <div class="detail-brand" id="detailBrand"></div>
+
+    <h1 class="detail-title" id="detailTitle"></h1>
+
+
+    <div class="detail-rating">
+
+        <strong id="detailRating"></strong>
+
+        <span>
+            ocena użytkowników
+        </span>
+
+    </div>
+
+
+    <div class="detail-price" id="detailPrice"></div>
+
+    <div class="detail-store" id="detailStore"></div>
+
+
+    <button class="buy-button" onclick="buyProduct()">
+        KUP TERAZ
+    </button>
+
+
+    <button class="favorite-detail" onclick="toggleDetailFavorite()">
+        DODAJ DO ULUBIONYCH
+    </button>
+
+
+    <div class="info-card">
+
+        <div class="info-row">
+
+            <span>
+                Marka
+            </span>
+
+            <strong id="infoBrand"></strong>
+
+        </div>
+
+
+        <div class="info-row">
+
+            <span>
+                Kategoria
+            </span>
+
+            <strong id="infoCategory"></strong>
+
+        </div>
+
+
+        <div class="info-row">
+
+            <span>
+                Sklep
+            </span>
+
+            <strong id="infoStore"></strong>
+
+        </div>
+
+
+        <div class="info-row">
+
+            <span>
+                Ocena
+            </span>
+
+            <strong id="infoRating"></strong>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BOTTOM NAV -->
+
+<nav class="bottom-nav">
+
+    <button class="nav-button active" onclick="navigate('home',this)">
+
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10Z"/>
+        </svg>
+
+        Start
+
+    </button>
+
+
+    <button class="nav-button" onclick="navigate('search',this)">
+
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m20 20-4-4"/>
+        </svg>
+
+        Szukaj
+
+    </button>
+
+
+    <button class="nav-button" onclick="navigate('favorites',this)">
+
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M20.8 8.8c0 5.5-8.8 10.3-8.8 10.3S3.2 14.3 3.2 8.8A4.6 4.6 0 0 1 12 6.3a4.6 4.6 0 0 1 8.8 2.5Z"/>
+        </svg>
+
+        Ulubione
+
+    </button>
+
+</nav>
+
+
+<!-- SORT MODAL -->
+
+<div class="modal" id="sortModal">
+
+    <div class="sort-panel">
+
+        <div class="modal-header">
+
+            <h3>
+                Sortuj produkty
+            </h3>
+
+            <button class="close-modal" onclick="closeSort()">
+                ×
+            </button>
+
+        </div>
+
+
+        <button class="sort-option active" data-sort="popular" onclick="setSort('popular')">
+            Najpopularniejsze
+        </button>
+
+        <button class="sort-option" data-sort="cheap" onclick="setSort('cheap')">
+            Najtańsze
+        </button>
+
+        <button class="sort-option" data-sort="expensive" onclick="setSort('expensive')">
+            Najdroższe
+        </button>
+
+        <button class="sort-option" data-sort="rating" onclick="setSort('rating')">
+            Najlepiej oceniane
+        </button>
+
+        <button class="sort-option" data-sort="newest" onclick="setSort('newest')">
+            Najnowsze
+        </button>
+
+    </div>
+
+</div>
+
+
+<div class="toast" id="toast"></div>
+
+</div>
+
+
+<script>
+
+/* =========================================
+   BAZA PRODUKTÓW
+========================================= */
+
+const products = [
+
+{
+    id:1,
+    brand:"Jordan",
+    name:"Air Jordan 1 Low",
+    category:"Buty",
+    price:449.99,
+    store:"Zalando",
+    rating:4.7,
+    popularity:98,
+    newest:10,
+    image:"https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=900&q=80",
+    url:"https://www.zalando.pl/"
+},
+
+{
+    id:2,
+    brand:"Jordan",
+    name:"Air Jordan 4 Retro",
+    category:"Buty",
+    price:899.99,
+    store:"Nike",
+    rating:4.8,
+    popularity:100,
+    newest:9,
+    image:"https://images.unsplash.com/photo-1607522370275-f14206abe5d3?auto=format&fit=crop&w=900&q=80",
+    url:"https://www.nike.com/pl/"
+},
+
+{
+    id:3,
+    brand:"Nike",
+    name:"Air Force 1 '07",
+    category:"Buty",
+    price:499.99,
+    store:"Nike",
+    rating:4.8,
+    popularity:97,
+    newest:8,
+    image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80",
+    url:"https://www.nike.com/pl/"
+},
+
+{
+    id:4,
+    brand:"Adidas",
+    name:"Samba OG",
+    category:"Buty",
+    price:479.99,
+    store:"Adidas",
+    rating:4.7,
+    popularity:96,
+    newest:7,
+    image:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=80",
+    url:"https://www.adidas.pl/"
+},
+
+{
+    id:5,
+    brand:"Nike",
+    name:"Tech Fleece Hoodie",
+    category:"Ubrania",
+    price:399.99,
+    store:"Nike",
+    rating:4.6,
+    popularity:90,
+    newest:6,
+    image:"https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=900&q=80",
+    url:"https://www.nike.com/pl/"
+},
+
+{
+    id:6,
+    brand:"Adidas",
+    name:"Essentials Hoodie",
+    category:"Ubrania",
+    price:249.99,
+    store:"Adidas",
+    rating:4.5,
+    popularity:87,
+    newest:5,
+    image:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=80",
+    url:"https://www.adidas.pl/"
+},
+
+{
+    id:7,
+    brand:"Apple",
+    name:"AirPods Pro",
+    category:"Elektronika",
+    price:899.00,
+    store:"Media Expert",
+    rating:4.8,
+    popularity:99,
+    newest:11,
+    image:"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=900&q=80",
+    url:"https://www.mediaexpert.pl/"
+},
+
+{
+    id:8,
+    brand:"Apple",
+    name:"iPhone",
+    category:"Elektronika",
+    price:3999.00,
+    store:"Media Markt",
+    rating:4.8,
+    popularity:100,
+    newest:12,
+    image:"https://images.unsplash.com/photo-1591337676887-a217a6970a8a?auto=format&fit=crop&w=900&q=80",
+    url:"https://mediamarkt.pl/"
+},
+
+{
+    id:9,
+    brand:"Sony",
+    name:"PlayStation 5",
+    category:"Gry",
+    price:2399.00,
+    store:"Media Expert",
+    rating:4.9,
+    popularity:100,
+    newest:13,
+    image:"https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=900&q=80",
+    url:"https://www.mediaexpert.pl/"
+},
+
+{
+    id:10,
+    brand:"Sony",
+    name:"WH-1000XM5",
+    category:"Akcesoria",
+    price:1299.00,
+    store:"RTV Euro AGD",
+    rating:4.8,
+    popularity:94,
+    newest:4,
+    image:"https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=900&q=80",
+    url:"https://www.euro.com.pl/"
+}
+
+];
+
+
+/* =========================================
+   ZMIENNE
+========================================= */
+
+let currentProducts=[...products];
+
+let selectedCategory="Wszystko";
+
+let currentSort="popular";
+
+let selectedProduct=null;
+
+let favorites=
+    JSON.parse(localStorage.getItem("znajdztanio_favorites") || "[]");
+
+
+/* =========================================
+   EKRANY
+========================================= */
+
+function showScreen(id){
+
+    document.querySelectorAll(".screen").forEach(screen=>{
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+}
+
+
+function navigate(id,button){
+
+    showScreen(id);
+
+    document.querySelectorAll(".nav-button").forEach(item=>{
+        item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    if(id==="favorites"){
+        renderFavorites();
+    }
+
+    if(id==="search"){
+        renderSearchProducts();
+    }
+}
+
+
+/* =========================================
+   KATEGORIE
+========================================= */
+
+document.querySelectorAll(".category").forEach(button=>{
+
+    button.addEventListener("click",()=>{
+
+        document.querySelectorAll(".category").forEach(item=>{
+            item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        selectedCategory=button.dataset.category;
+
+        filterProducts();
+
+    });
+
+});
+
+
+/* =========================================
+   WYSZUKIWANIE
+========================================= */
+
+function searchProducts(){
+
+    const value=
+        document.getElementById("searchInput")
+        .value
+        .toLowerCase()
+        .trim();
+
+    currentProducts=products.filter(product=>{
+
+        const matchesSearch=
+            product.name.toLowerCase().includes(value) ||
+            product.brand.toLowerCase().includes(value);
+
+        const matchesCategory=
+            selectedCategory==="Wszystko" ||
+            product.category===selectedCategory;
+
+        return matchesSearch && matchesCategory;
+
+    });
+
+    sortProducts();
+
+    renderProducts(currentProducts);
+
+    document.getElementById("resultsTitle").textContent=
+        value ? `Wyniki dla „${value}”` : "Polecane produkty";
+}
+
+
+function searchFromPage(){
+
+    const value=
+        document.getElementById("searchInput2")
+        .value
+        .toLowerCase()
+        .trim();
+
+    currentProducts=products.filter(product=>{
+
+        return(
+            product.name.toLowerCase().includes(value) ||
+            product.brand.toLowerCase().includes(value)
+        );
+
+    });
+
+    sortProducts();
+
+    renderSearchProducts();
+
+    document.getElementById("searchTitle").textContent=
+        value ? `Wyniki dla „${value}”` : "Wszystkie produkty";
+}
+
+
+/* =========================================
+   FILTROWANIE
+========================================= */
+
+function filterProducts(){
+
+    currentProducts=products.filter(product=>{
+
+        return selectedCategory==="Wszystko" ||
+               product.category===selectedCategory;
+
+    });
+
+    const search=
+        document.getElementById("searchInput")
+        .value
+        .toLowerCase()
+        .trim();
+
+    if(search){
+
+        currentProducts=currentProducts.filter(product=>
+            product.name.toLowerCase().includes(search) ||
+            product.brand.toLowerCase().includes(search)
+        );
+
+    }
+
+    sortProducts();
+
+    renderProducts(currentProducts);
+}
+
+
+/* =========================================
+   SORTOWANIE
+========================================= */
+
+function sortProducts(){
+
+    if(currentSort==="cheap"){
+
+        currentProducts.sort(
+            (a,b)=>a.price-b.price
+        );
+
+    }
+
+    else if(currentSort==="expensive"){
+
+        currentProducts.sort(
+            (a,b)=>b.price-a.price
+        );
+
+    }
+
+    else if(currentSort==="rating"){
+
+        currentProducts.sort(
+            (a,b)=>b.rating-a.rating
+        );
+
+    }
+
+    else if(currentSort==="newest"){
+
+        currentProducts.sort(
+            (a,b)=>b.newest-a.newest
+        );
+
+    }
+
+    else{
+
+        currentProducts.sort(
+            (a,b)=>b.popularity-a.popularity
+        );
+
+    }
+
+}
+
+
+/* =========================================
+   PRODUKTY
+========================================= */
+
+function renderProducts(list){
+
+    const container=
+        document.getElementById("products");
+
+    container.innerHTML="";
+
+    document.getElementById("resultsCount").textContent=
+        `${list.length} ${list.length===1?"produkt":"produktów"}`;
+
+    if(list.length===0){
+
+        container.innerHTML=`
+
+            <div class="empty" style="grid-column:1/-1">
+
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="11" cy="11" r="7"/>
+                    <path d="m20 20-4-4"/>
+                </svg>
+
+                <h3>
+                    Nie znaleziono produktów
+                </h3>
+
+                <p>
+                    Spróbuj wyszukać coś innego.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+    }
+
+    list.forEach(product=>{
+        container.appendChild(createProductCard(product));
+    });
+
+}
+
+
+function createProductCard(product){
+
+    const element=document.createElement("div");
+
+    element.className="product";
+
+    const isFavorite=
+        favorites.includes(product.id);
+
+    element.innerHTML=`
+
+        <div
+            class="product-image"
+            onclick="openProduct(${product.id})"
+        >
+
+            <button
+                class="favorite ${isFavorite?"active":""}"
+                onclick="event.stopPropagation(); toggleFavorite(${product.id})"
+            >
+
+                <svg viewBox="0 0 24 24"
+                     fill="${isFavorite?"currentColor":"none"}"
+                     stroke="currentColor"
+                     stroke-width="1.7">
+
+                    <path d="M20.8 8.8c0 5.5-8.8 10.3-8.8 10.3S3.2 14.3 3.2 8.8A4.6 4.6 0 0 1 12 6.3a4.6 4.6 0 0 1 8.8 2.5Z"/>
+
+                </svg>
+
+            </button>
+
+            <img
+                src="${product.image}"
+                alt="${product.name}"
+                loading="lazy"
+            >
+
+        </div>
+
+
+        <div
+            onclick="openProduct(${product.id})"
+            style="cursor:pointer"
+        >
+
+            <div class="product-brand">
+                ${product.brand}
+            </div>
+
+            <div class="product-name">
+                ${product.name}
+            </div>
+
+            <div class="product-price">
+                ${formatPrice(product.price)}
+            </div>
+
+            <div class="product-store">
+                ${product.store}
+            </div>
+
+            <div class="rating">
+
+                <span class="rating-star">
+                    ★
+                </span>
+
+                ${product.rating}
+
+            </div>
+
+            ${
+                product.price < 500
+                ?
+                `<div class="best-price">
+                    Dobra cena
+                </div>`
+                :
+                ""
+            }
+
+        </div>
+
+    `;
+
+    return element;
+}
+
+
+/* =========================================
+   SEARCH PRODUCTS
+========================================= */
+
+function renderSearchProducts(){
+
+    const container=
+        document.getElementById("searchProducts");
+
+    container.innerHTML="";
+
+    document.getElementById("searchCount").textContent=
+        `${currentProducts.length} ${currentProducts.length===1?"produkt":"produktów"}`;
+
+    currentProducts.forEach(product=>{
+        container.appendChild(createProductCard(product));
+    });
+
+}
+
+
+/* =========================================
+   PRODUCT DETAIL
+========================================= */
+
+function openProduct(id){
+
+    selectedProduct=
+        products.find(product=>product.id===id);
+
+    if(!selectedProduct){
+        return;
+    }
+
+    document.getElementById("detailImage").src=
+        selectedProduct.image;
+
+    document.getElementById("detailBrand").textContent=
+        selectedProduct.brand;
+
+    document.getElementById("detailTitle").textContent=
+        selectedProduct.name;
+
+    document.getElementById("detailRating").textContent=
+        "★ "+selectedProduct.rating;
+
+    document.getElementById("detailPrice").textContent=
+        formatPrice(selectedProduct.price);
+
+    document.getElementById("detailStore").textContent=
+        "Dostępne w: "+selectedProduct.store;
+
+    document.getElementById("infoBrand").textContent=
+        selectedProduct.brand;
+
+    document.getElementById("infoCategory").textContent=
+        selectedProduct.category;
+
+    document.getElementById("infoStore").textContent=
+        selectedProduct.store;
+
+    document.getElementById("infoRating").textContent=
+        selectedProduct.rating+"/5";
+
+    showScreen("detail");
+}
+
+
+function goBack(){
+
+    showScreen("home");
+
+}
+
+
+/* =========================================
+   KUP TERAZ
+========================================= */
+
+function buyProduct(){
+
+    if(!selectedProduct){
+        return;
+    }
+
+    /*
+       Otwiera stronę sklepu.
+       Później podmienimy te adresy na
+       bezpośrednie strony konkretnych produktów.
+    */
+
+    window.open(
+        selectedProduct.url,
+        "_blank"
+    );
+
+}
+
+
+/* =========================================
+   ULUBIONE
+========================================= */
+
+function toggleFavorite(id){
+
+    if(favorites.includes(id)){
+
+        favorites=
+            favorites.filter(item=>item!==id);
+
+        toast("Usunięto z ulubionych.");
+
+    }else{
+
+        favorites.push(id);
+
+        toast("Dodano do ulubionych.");
+
+    }
+
+    localStorage.setItem(
+        "znajdztanio_favorites",
+        JSON.stringify(favorites)
+    );
+
+    renderProducts(currentProducts);
+
+}
+
+
+function toggleDetailFavorite(){
+
+    if(!selectedProduct){
+        return;
+    }
+
+    toggleFavorite(selectedProduct.id);
+
+}
+
+
+function renderFavorites(){
+
+    const container=
+        document.getElementById("favoriteProducts");
+
+    container.innerHTML="";
+
+    const favoriteProducts=
+        products.filter(product=>
+            favorites.includes(product.id)
+        );
+
+    if(favoriteProducts.length===0){
+
+        container.innerHTML=`
+
+            <div class="empty" style="grid-column:1/-1">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5">
+
+                    <path d="M20.8 8.8c0 5.5-8.8 10.3-8.8 10.3S3.2 14.3 3.2 8.8A4.6 4.6 0 0 1 12 6.3a4.6 4.6 0 0 1 8.8 2.5Z"/>
+
+                </svg>
+
+                <h3>
+                    Brak ulubionych
+                </h3>
+
+                <p>
+                    Dodaj produkty, które chcesz zachować.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+    }
+
+    favoriteProducts.forEach(product=>{
+        container.appendChild(
+            createProductCard(product)
+        );
+    });
+
+}
+
+
+/* =========================================
+   SORT MODAL
+========================================= */
+
+function openSort(){
+
+    document
+        .getElementById("sortModal")
+        .classList.add("active");
+
+}
+
+
+function closeSort(){
+
+    document
+        .getElementById("sortModal")
+        .classList.remove("active");
+
+}
+
+
+function setSort(sort){
+
+    currentSort=sort;
+
+    document.querySelectorAll(".sort-option").forEach(option=>{
+
+        option.classList.toggle(
+            "active",
+            option.dataset.sort===sort
+        );
+
+    });
+
+    sortProducts();
+
+    renderProducts(currentProducts);
+
+    renderSearchProducts();
+
+    closeSort();
+
+}
+
+
+/* =========================================
+   FORMAT CENY
+========================================= */
+
+function formatPrice(price){
+
+    return new Intl.NumberFormat(
+        "pl-PL",
+        {
+            style:"currency",
+            currency:"PLN"
+        }
+    ).format(price);
+
+}
+
+
+/* =========================================
+   TOAST
+========================================= */
+
+function toast(message){
+
+    const element=
+        document.getElementById("toast");
+
+    element.textContent=message;
+
+    element.classList.add("show");
+
+    setTimeout(()=>{
+
+        element.classList.remove("show");
+
+    },2200);
+
+}
+
+
+/* =========================================
+   START
+========================================= */
+
+renderProducts(currentProducts);
+
+</script>
+
+</body>
+</html>
